@@ -81,6 +81,9 @@
     },
     "start_not_below_stop": {
       "message": "Opwarmen onder ({start} °C) moet lager zijn dan de doeltemperatuur van het warm water ({stop} °C)."
+    },
+    "stop_out_of_range": {
+      "message": "De doeltemperatuur van het warm water moet tussen {min} °C en {max} °C liggen, niet {stop} °C."
     }
   },
   "issues": {

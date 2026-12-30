@@ -373,7 +373,10 @@ async def test_an_out_of_range_stop_leaves_the_operation_mode(
     await setup(hass, entry)
 
     # Home Assistant checks no range for a water heater, so the library is what refuses 70.
-    with pytest.raises(ServiceValidationError):
+    with pytest.raises(ServiceValidationError) as refused:
         await set_stop(hass, 70.0, **{ATTR_OPERATION_MODE: STATE_OFF})
+
+    assert refused.value.translation_key == "stop_out_of_range"
+    assert refused.value.translation_placeholders == {"min": "35", "max": "60", "stop": "70.0"}
 
     assert pump_unit.coil[8] is True

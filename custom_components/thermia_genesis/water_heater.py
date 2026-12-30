@@ -126,9 +126,11 @@ class ThermiaGenesisHotWater(CoordinatorEntity[ThermiaGenesisCoordinator], Water
         if not self.min_temp <= stop <= self.max_temp:
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
-                translation_key="invalid_value",
+                translation_key="stop_out_of_range",
                 translation_placeholders={
-                    "error": f"must be from {self.min_temp} to {self.max_temp}, got {stop}"
+                    "min": str(self.min_temp),
+                    "max": str(self.max_temp),
+                    "stop": str(stop),
                 },
             )
         check()
