@@ -5,8 +5,11 @@ platform (Calibra, Atlas, Diplomat, Mega), read over Modbus TCP. It is built on 
 [`thermia-genesis`](https://github.com/klconsultancy/python-thermia-genesis) library and
 Home Assistant's own Modbus connection.
 
-> **Status:** the first releases are read-only: the integration shows what the pump reports
-> and never writes to it. Changing settings comes later.
+> **Status:** the integration reads the pump and writes the settings the library declares
+> writable: the comfort wheel and heating on or off (climate), hot water (water heater and
+> **Reheat below**), the operational mode, **Reset alarms** and, disabled by default, the
+> power consumption control. Every write is yours to trigger; the integration never writes
+> on its own. More settings follow as the library makes them writable.
 
 ## Requirements
 
@@ -65,11 +68,33 @@ entry: its entities and their history are kept.
 
   So 0 undoes either, but 1 caps power in one mode and asks for more heat in the other.
   On a pump without a configured mode the values probably do nothing. The **Smart grid
-  mode** sensor (disabled by default) shows the active SG-Ready mode, and power limit
-  while a PL/LU limit applies. A limit set too low stops the compressor. Not yet tested: whether the limit
-  covers the immersion heater, and whether it lapses when nothing writes it any more.
-  Write only when the value changes: whether the pump stores these registers in memory
-  that wears out is unknown.
+  mode** sensor (disabled by default) shows the active SG-Ready mode, and `power_limit`
+  while a PL/LU limit applies.
+
+  Measured on a Calibra 7 (firmware 18.0.1) in PL/LU mode
+  ([issue 45](https://github.com/klconsultancy/ha-thermia-genesis/issues/45)); other pumps
+  may differ:
+  - **Write the limit first, then the mode.** The limit reads 0.0 kW out of the box, so
+    setting the mode to 1 before a sensible limit caps the pump at 0 kW. Write the input
+    power limit, then the control mode.
+  - **Both are volatile.** A power cycle of the controller resets the mode to 0 and the
+    limit to 0.0 kW, so the pump is back to normal and nothing is worn out by writing
+    often. A consumer must write both again after a restart; the Smart grid mode falling
+    back from `power_limit` to normal shows it.
+  - **Keep the limit above the compressor's lowest gear.** It draws about 0.4 kW on space
+    heating and about 0.9 kW on hot water. Below that the compressor stops instead of
+    modulating down. It then cannot restart for 5 to 11 minutes (the compressor start
+    restriction timer, in seconds), and in that time the 4 kW immersion heater can take
+    over a hot water demand, even when no limit is active. A limit that stops the
+    compressor can therefore cost more power than it saves. Above the lowest gear the
+    compressor settles under the limit within about 30 seconds, though it can overshoot
+    for a poll while it starts up.
+  - **Lifting a limit may stop a running compressor.** Seen once when the mode went from 1
+    to 0, cause unknown. Prefer raising the limit over setting the mode to 0 while the
+    compressor runs.
+  - Not tested yet: whether an active limit keeps the immersion heater out, how long a
+    limit lasts when nothing writes it (it held for at least 18 minutes), Load-Up, and the
+    SG-Ready EVU block (its maximum duration, and whether the pump restarts by itself).
 - The other settings show as diagnostic sensors until they can be written.
 - Entity names in English and Dutch.
 
