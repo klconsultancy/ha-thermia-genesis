@@ -372,7 +372,7 @@ async def test_an_out_of_range_stop_leaves_the_operation_mode(
 ) -> None:
     await setup(hass, entry)
 
-    # Home Assistant checks no range for a water heater, so the library is what refuses 70.
+    # Home Assistant checks no range for a water heater, so the entity itself refuses 70.
     with pytest.raises(ServiceValidationError) as refused:
         await set_stop(hass, 70.0, **{ATTR_OPERATION_MODE: STATE_OFF})
 
