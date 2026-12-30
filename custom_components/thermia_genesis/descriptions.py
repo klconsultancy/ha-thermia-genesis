@@ -240,12 +240,12 @@ def enabled_setting(key: str) -> BinarySensor:
     )
 
 
-def toggle(key: str, *, enabled: bool = False) -> Switch:
+def toggle(key: str) -> Switch:
     """Describe a writable coil that turns something on or off, among the device's settings."""
     return ThermiaGenesisSwitchEntityDescription(
         key=key,
         translation_key=key,
-        entity_registry_enabled_default=enabled,
+        entity_registry_enabled_default=False,
         entity_category=EntityCategory.CONFIG,
     )
 

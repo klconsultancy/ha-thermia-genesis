@@ -51,8 +51,6 @@ NUMBERS: dict[str, tuple[Number, ...]] = {
     "tap_water": tap_water.NUMBERS,
 }
 SWITCHES: dict[str, tuple[Switch, ...]] = {
-    "cooling": cooling.SWITCHES,
-    "electric_meter": electric_meter.SWITCHES,
     "heat": heat.SWITCHES,
     "heat_pump": heat_pump.SWITCHES,
     "mix_valve_1": mix_valve_1.SWITCHES,

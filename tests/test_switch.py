@@ -32,20 +32,13 @@ SWITCHES = [
     ("heat_pump", "enable_external_additional_heater", 5),
     ("heat_pump", "enable_outdoor_temperature_dependent_external_heater", 39),
     ("heat", "enable_fixed_system_supply_set_point", 41),
-    ("mix_valve_1", "enable", 11),
     ("mix_valve_1", "enable_outdoor_temperature_dependent_cooling", 37),
     ("mix_valve_1", "enable_internal_brine_pump_when_cooling", 38),
-    ("cooling", "enable_active_cooling", 10),
-    ("cooling", "enable_passive_cooling", 33),
-    ("pool", "enable_pool", 28),
     ("pool", "enable_external_additional_heater", 31),
-    ("electric_meter", "enable_current_limitation", 26),
 ]
 # The coil that tells the pump has an optional part.
-PRESENT = {"mix_valve_1": 11, "cooling": 10, "pool": 28, "electric_meter": 26}
+PRESENT = {"mix_valve_1": 11, "pool": 28}
 IDS = [f"{part}-{field}" for part, field, _ in SWITCHES]
-# The ones a user reaches for; the rest is installer settings, disabled by default.
-ENABLED_BY_DEFAULT = {"cooling", "pool", "mix_valve_1"}
 
 
 @pytest.fixture
@@ -106,7 +99,7 @@ async def test_turns_a_coil_on_and_off(
 
 
 @pytest.mark.parametrize(("part", "field", "address"), SWITCHES, ids=IDS)
-async def test_is_a_setting_that_the_common_ones_enable(
+async def test_is_a_disabled_setting(
     hass: HomeAssistant,
     entry: MockConfigEntry,
     pump_unit: MockModbusUnit,
@@ -123,7 +116,8 @@ async def test_is_a_setting_that_the_common_ones_enable(
     assert entity is not None
     assert entity.entity_category is EntityCategory.CONFIG
     assert entity.translation_key == field
-    assert entity.disabled is (part not in ENABLED_BY_DEFAULT)
+    # Installer settings: disabled until a user asks for them.
+    assert entity.disabled
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
@@ -133,15 +127,15 @@ async def test_reports_a_pump_that_fails_the_write(
     pump_unit: MockModbusUnit,
     entity_registry: er.EntityRegistry,
 ) -> None:
-    pump_unit.coil[10] = True
+    pump_unit.coil[5] = True
     await setup(hass, entry)
-    pump_unit.fail_write(10, ServerDeviceFailureError(5), register_type="coil")
+    pump_unit.fail_write(5, ServerDeviceFailureError(5), register_type="coil")
 
     with pytest.raises(HomeAssistantError) as raised:
         await call(
             hass,
             SERVICE_TURN_OFF,
-            entity_id_of(entity_registry, entry, "cooling", "enable_active_cooling"),
+            entity_id_of(entity_registry, entry, "heat_pump", "enable_external_additional_heater"),
         )
 
     assert raised.value.translation_key == "write_failed"
@@ -155,16 +149,40 @@ async def test_is_unavailable_while_the_coils_fail(
     entity_registry: er.EntityRegistry,
     freezer: FrozenDateTimeFactory,
 ) -> None:
-    pump_unit.coil[10] = True
+    pump_unit.coil[5] = True
     await setup(hass, entry)
-    pump_unit.fail_read(10, ServerDeviceBusyError(), register_type="coil")
+    pump_unit.fail_read(5, ServerDeviceBusyError(), register_type="coil")
 
     freezer.tick(timedelta(seconds=31))
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
-    entity_id = entity_id_of(entity_registry, entry, "cooling", "enable_active_cooling")
+    entity_id = entity_id_of(
+        entity_registry, entry, "heat_pump", "enable_external_additional_heater"
+    )
     assert hass.states.get(entity_id).state == STATE_UNAVAILABLE  # type: ignore[union-attr]
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_a_switch_never_removes_its_part(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    pump_unit: MockModbusUnit,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    # The pool is present while its Enable coil (28) is on; the switch beside it (31) is not it.
+    pump_unit.coil[28] = True
+    pump_unit.coil[31] = True
+    await setup(hass, entry)
+    entity_id = entity_id_of(entity_registry, entry, "pool", "enable_external_additional_heater")
+
+    await call(hass, SERVICE_TURN_OFF, entity_id)
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert pump_unit.coil[31] is False
+    assert hass.states.get(entity_id) is not None
+    assert hass.states.get(entity_id).state != STATE_UNAVAILABLE  # type: ignore[union-attr]
 
 
 async def test_an_entry_from_before_the_switches_drops_the_binary_sensors_they_replace(
@@ -184,7 +202,7 @@ async def test_an_entry_from_before_the_switches_drops_the_binary_sensors_they_r
     other = entity_registry.async_get_or_create(
         "binary_sensor",
         DOMAIN,
-        f"{entry.entry_id}_heat_pump_enable_flow_pressure_switch",
+        f"{entry.entry_id}_pool_enable_pool",
         config_entry=entry,
     )
 

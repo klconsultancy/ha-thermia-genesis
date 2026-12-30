@@ -1,6 +1,7 @@
 # serializer version: 1
 # name: test_an_optional_part_gets_its_entities[electric_meter]
   dict({
+    'binary_sensor.electric_meter_current_limitation_enabled': 'on',
     'sensor.electric_meter_energy': '123456.7',
     'sensor.electric_meter_energy_16_bit': '1234',
     'sensor.electric_meter_l1_current': '5.12',
@@ -15,7 +16,6 @@
     'sensor.electric_meter_l3_l1_voltage': '400.2',
     'sensor.electric_meter_l3_power': '-100',
     'sensor.electric_meter_l3_voltage': '231.2',
-    'switch.electric_meter_current_limitation_enabled': 'on',
   })
 # ---
 # name: test_an_optional_part_gets_its_entities[hgw]
@@ -29,6 +29,7 @@
 # name: test_an_optional_part_gets_its_entities[mix_valve_1]
   dict({
     'binary_sensor.mix_valve_1_circulation_pump': 'off',
+    'binary_sensor.mix_valve_1_enabled': 'on',
     'binary_sensor.mix_valve_1_passive_cooling': 'off',
     'binary_sensor.mix_valve_1_supply_line_sensor_alarm': 'off',
     'binary_sensor.mix_valve_1_supply_line_temperature_deviation_alarm': 'off',
@@ -47,7 +48,6 @@
     'sensor.mix_valve_1_supply_line_set_point': '32.0',
     'sensor.mix_valve_1_supply_line_temperature': '31.5',
     'sensor.mix_valve_1_valve_position': '42.0',
-    'switch.mix_valve_1_enabled': 'on',
     'switch.mix_valve_1_internal_brine_pump_in_cooling_enabled': 'off',
     'switch.mix_valve_1_outdoor_temperature_dependent_cooling_enabled': 'off',
   })
@@ -55,6 +55,7 @@
 # name: test_an_optional_part_gets_its_entities[pool]
   dict({
     'binary_sensor.pool_directional_valve': 'on',
+    'binary_sensor.pool_enabled': 'on',
     'binary_sensor.pool_external_stop': 'off',
     'binary_sensor.pool_return_line_sensor_alarm': 'off',
     'sensor.pool_charge_set_point': '26.0',
@@ -66,7 +67,6 @@
     'sensor.pool_return_line_set_point': '27.0',
     'sensor.pool_return_line_temperature': '26.1',
     'sensor.pool_supply_line_temperature': '28.5',
-    'switch.pool_enabled': 'on',
     'switch.pool_external_additional_heater_enabled': 'off',
   })
 # ---
@@ -114,6 +114,56 @@
     }),
     'context': <ANY>,
     'entity_id': 'binary_sensor.cooling_active_cooling_directional_valve',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
+# name: test_entities[binary_sensor][binary_sensor.cooling_active_cooling_enabled-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_cooling')]>,
+    'disabled_by': None,
+    'domain': 'binary_sensor',
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+    'entity_id': 'binary_sensor.cooling_active_cooling_enabled',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Active cooling enabled',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Active cooling enabled',
+    'platform': 'thermia_genesis',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'enable_active_cooling',
+    'unique_id': '01JTHERMIAGENESIS000000000_cooling_enable_active_cooling',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[binary_sensor][binary_sensor.cooling_active_cooling_enabled-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Cooling Active cooling enabled',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.cooling_active_cooling_enabled',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
@@ -219,6 +269,56 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'off',
+  })
+# ---
+# name: test_entities[binary_sensor][binary_sensor.cooling_passive_cooling_enabled-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_cooling')]>,
+    'disabled_by': None,
+    'domain': 'binary_sensor',
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+    'entity_id': 'binary_sensor.cooling_passive_cooling_enabled',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Passive cooling enabled',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Passive cooling enabled',
+    'platform': 'thermia_genesis',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'enable_passive_cooling',
+    'unique_id': '01JTHERMIAGENESIS000000000_cooling_enable_passive_cooling',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[binary_sensor][binary_sensor.cooling_passive_cooling_enabled-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Cooling Passive cooling enabled',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.cooling_passive_cooling_enabled',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'on',
   })
 # ---
 # name: test_entities[binary_sensor][binary_sensor.cooling_regulation_control_signal-entry]
@@ -12630,106 +12730,6 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'no_demand',
-  })
-# ---
-# name: test_entities[switch][switch.cooling_active_cooling_enabled-entry]
-  EntityRegistryEntrySnapshot({
-    'aliases': list([
-      None,
-    ]),
-    'area_id': None,
-    'capabilities': None,
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_cooling')]>,
-    'disabled_by': None,
-    'domain': 'switch',
-    'entity_category': <EntityCategory.CONFIG: 'config'>,
-    'entity_id': 'switch.cooling_active_cooling_enabled',
-    'has_entity_name': True,
-    'hidden_by': None,
-    'icon': None,
-    'id': <ANY>,
-    'labels': set({
-    }),
-    'name': None,
-    'object_id_base': 'Active cooling enabled',
-    'options': dict({
-    }),
-    'original_device_class': None,
-    'original_icon': None,
-    'original_name': 'Active cooling enabled',
-    'platform': 'thermia_genesis',
-    'previous_unique_id': None,
-    'suggested_object_id': None,
-    'supported_features': 0,
-    'translation_key': 'enable_active_cooling',
-    'unique_id': '01JTHERMIAGENESIS000000000_cooling_enable_active_cooling',
-    'unit_of_measurement': None,
-  })
-# ---
-# name: test_entities[switch][switch.cooling_active_cooling_enabled-state]
-  StateSnapshot({
-    'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Cooling Active cooling enabled',
-    }),
-    'context': <ANY>,
-    'entity_id': 'switch.cooling_active_cooling_enabled',
-    'last_changed': <ANY>,
-    'last_reported': <ANY>,
-    'last_updated': <ANY>,
-    'state': 'off',
-  })
-# ---
-# name: test_entities[switch][switch.cooling_passive_cooling_enabled-entry]
-  EntityRegistryEntrySnapshot({
-    'aliases': list([
-      None,
-    ]),
-    'area_id': None,
-    'capabilities': None,
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_cooling')]>,
-    'disabled_by': None,
-    'domain': 'switch',
-    'entity_category': <EntityCategory.CONFIG: 'config'>,
-    'entity_id': 'switch.cooling_passive_cooling_enabled',
-    'has_entity_name': True,
-    'hidden_by': None,
-    'icon': None,
-    'id': <ANY>,
-    'labels': set({
-    }),
-    'name': None,
-    'object_id_base': 'Passive cooling enabled',
-    'options': dict({
-    }),
-    'original_device_class': None,
-    'original_icon': None,
-    'original_name': 'Passive cooling enabled',
-    'platform': 'thermia_genesis',
-    'previous_unique_id': None,
-    'suggested_object_id': None,
-    'supported_features': 0,
-    'translation_key': 'enable_passive_cooling',
-    'unique_id': '01JTHERMIAGENESIS000000000_cooling_enable_passive_cooling',
-    'unit_of_measurement': None,
-  })
-# ---
-# name: test_entities[switch][switch.cooling_passive_cooling_enabled-state]
-  StateSnapshot({
-    'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Cooling Passive cooling enabled',
-    }),
-    'context': <ANY>,
-    'entity_id': 'switch.cooling_passive_cooling_enabled',
-    'last_changed': <ANY>,
-    'last_reported': <ANY>,
-    'last_updated': <ANY>,
-    'state': 'on',
   })
 # ---
 # name: test_entities[switch][switch.heat_pump_unit_external_additional_heater_enabled-entry]

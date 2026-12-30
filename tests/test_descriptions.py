@@ -274,3 +274,32 @@ def test_switches_are_writable_coils_with_a_name(part: str) -> None:
         assert field.writable, description.key
         assert description.entity_category is EntityCategory.CONFIG, description.key
         assert "name" in STRINGS["entity"]["switch"][description.translation_key], description.key
+
+
+# The Enable coils that decide whether the library finds an optional part (its PARTS).
+PRESENCE_COILS = {6, 10, 11, 26, 28, 33}
+
+
+@pytest.mark.parametrize("part", sorted(SWITCHES))
+def test_no_switch_turns_off_the_coil_that_makes_its_part_present(part: str) -> None:
+    # Turned off, the part would vanish at the next setup, and its switch with it.
+    library = fields(part)
+    for description in SWITCHES[part]:
+        address = library[description.field or description.key].field.address
+        assert address not in PRESENCE_COILS, description.key
+
+
+def test_the_presence_coils_stay_readable_as_binary_sensors() -> None:
+    keys = {
+        (part, description.key)
+        for part, descriptions in BINARY_SENSORS.items()
+        for description in descriptions
+    }
+    assert {
+        ("mix_valve_1", "enable"),
+        ("hgw", "enable"),
+        ("cooling", "enable_active_cooling"),
+        ("cooling", "enable_passive_cooling"),
+        ("pool", "enable_pool"),
+        ("electric_meter", "enable_current_limitation"),
+    } <= keys

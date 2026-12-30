@@ -378,6 +378,18 @@
       },
       "tap_water_top_sensor_alarm": {
         "name": "Alarm voeler warm water boven"
+      },
+      "enable_active_cooling": {
+        "name": "Actieve koeling ingeschakeld"
+      },
+      "enable_passive_cooling": {
+        "name": "Passieve koeling ingeschakeld"
+      },
+      "enable_pool": {
+        "name": "Ingeschakeld"
+      },
+      "enable_current_limitation": {
+        "name": "Stroombegrenzing ingeschakeld"
       }
     },
     "button": {
@@ -1042,21 +1054,6 @@
       },
       "enable_internal_brine_pump_when_cooling": {
         "name": "Interne brinepomp bij koelen ingeschakeld"
-      },
-      "enable_active_cooling": {
-        "name": "Actieve koeling ingeschakeld"
-      },
-      "enable_passive_cooling": {
-        "name": "Passieve koeling ingeschakeld"
-      },
-      "enable_pool": {
-        "name": "Ingeschakeld"
-      },
-      "enable_current_limitation": {
-        "name": "Stroombegrenzing ingeschakeld"
-      },
-      "enable": {
-        "name": "Ingeschakeld"
       }
     }
   }

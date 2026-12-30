@@ -378,6 +378,18 @@
       },
       "tap_water_top_sensor_alarm": {
         "name": "Hot water top sensor alarm"
+      },
+      "enable_active_cooling": {
+        "name": "Active cooling enabled"
+      },
+      "enable_passive_cooling": {
+        "name": "Passive cooling enabled"
+      },
+      "enable_pool": {
+        "name": "Enabled"
+      },
+      "enable_current_limitation": {
+        "name": "Current limitation enabled"
       }
     },
     "button": {
@@ -1042,21 +1054,6 @@
       },
       "enable_internal_brine_pump_when_cooling": {
         "name": "Internal brine pump in cooling enabled"
-      },
-      "enable_active_cooling": {
-        "name": "Active cooling enabled"
-      },
-      "enable_passive_cooling": {
-        "name": "Passive cooling enabled"
-      },
-      "enable_pool": {
-        "name": "Enabled"
-      },
-      "enable_current_limitation": {
-        "name": "Current limitation enabled"
-      },
-      "enable": {
-        "name": "Enabled"
       }
     }
   }

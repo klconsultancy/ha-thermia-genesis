@@ -7,6 +7,7 @@ from ..descriptions import (
     Sensor,
     Switch,
     alarm,
+    enabled_setting,
     enumeration,
     percentage,
     running,
@@ -36,6 +37,7 @@ SENSORS: tuple[Sensor, ...] = (
 
 BINARY_SENSORS: tuple[BinarySensor, ...] = (
     # Settings
+    enabled_setting("enable"),
     # Alarms
     alarm("supply_line_sensor_alarm"),
     alarm("supply_temperature_deviation_alarm"),
@@ -45,7 +47,6 @@ BINARY_SENSORS: tuple[BinarySensor, ...] = (
 )
 
 SWITCHES: tuple[Switch, ...] = (
-    toggle("enable", enabled=True),
-    toggle("enable_outdoor_temperature_dependent_cooling", enabled=True),
-    toggle("enable_internal_brine_pump_when_cooling", enabled=True),
+    toggle("enable_outdoor_temperature_dependent_cooling"),
+    toggle("enable_internal_brine_pump_when_cooling"),
 )

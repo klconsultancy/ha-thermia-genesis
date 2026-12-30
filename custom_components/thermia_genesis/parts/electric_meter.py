@@ -2,7 +2,7 @@
 
 from homeassistant.components.sensor import SensorDeviceClass
 
-from ..descriptions import BinarySensor, Sensor, Switch, measurement, meter_energy, toggle
+from ..descriptions import BinarySensor, Sensor, enabled_setting, measurement, meter_energy
 
 
 def current(key: str) -> Sensor:
@@ -38,6 +38,7 @@ SENSORS: tuple[Sensor, ...] = (
     meter_energy("meter_value"),
 )
 
-BINARY_SENSORS: tuple[BinarySensor, ...] = ()
-
-SWITCHES: tuple[Switch, ...] = (toggle("enable_current_limitation"),)
+BINARY_SENSORS: tuple[BinarySensor, ...] = (
+    # Settings: the coil that makes the part present, so no switch (docs/design.md)
+    enabled_setting("enable_current_limitation"),
+)

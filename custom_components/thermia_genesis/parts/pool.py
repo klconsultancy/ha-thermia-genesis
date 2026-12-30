@@ -5,6 +5,7 @@ from ..descriptions import (
     Sensor,
     Switch,
     alarm,
+    enabled_setting,
     measurement,
     setting,
     signal,
@@ -27,6 +28,7 @@ SENSORS: tuple[Sensor, ...] = (
 
 BINARY_SENSORS: tuple[BinarySensor, ...] = (
     # Settings
+    enabled_setting("enable_pool"),
     # Alarms
     alarm("return_line_sensor_alarm"),
     # Signals
@@ -34,7 +36,4 @@ BINARY_SENSORS: tuple[BinarySensor, ...] = (
     signal("directional_valve_position"),
 )
 
-SWITCHES: tuple[Switch, ...] = (
-    toggle("enable_pool", enabled=True),
-    toggle("enable_external_additional_heater", enabled=True),
-)
+SWITCHES: tuple[Switch, ...] = (toggle("enable_external_additional_heater"),)

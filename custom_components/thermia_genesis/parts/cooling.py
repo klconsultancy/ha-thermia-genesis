@@ -3,15 +3,14 @@
 from ..descriptions import (
     BinarySensor,
     Sensor,
-    Switch,
     alarm,
+    enabled_setting,
     measurement,
     percentage,
     running,
     setting,
     signal,
     temperature,
-    toggle,
 )
 
 SENSORS: tuple[Sensor, ...] = (
@@ -31,6 +30,8 @@ SENSORS: tuple[Sensor, ...] = (
 
 BINARY_SENSORS: tuple[BinarySensor, ...] = (
     # Settings
+    enabled_setting("enable_active_cooling"),
+    enabled_setting("enable_passive_cooling"),
     # Alarms
     alarm("supply_line_sensor_alarm"),
     alarm("circuit_supply_line_temperature_deviation_alarm"),
@@ -42,9 +43,4 @@ BINARY_SENSORS: tuple[BinarySensor, ...] = (
     signal("surplus_heat_directional_valve_position"),
     # Chapter 3 adds "(Borehole disconnected)": on likely means the borehole is cut off.
     signal("active_cooling_directional_valve_position"),
-)
-
-SWITCHES: tuple[Switch, ...] = (
-    toggle("enable_active_cooling", enabled=True),
-    toggle("enable_passive_cooling", enabled=True),
 )

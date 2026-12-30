@@ -167,11 +167,13 @@ entities.
     `config`, which keeps it off the generated dashboard, where the operational mode's Off
     would be a tap away; the operational mode, the enabled immersion heater and the
     outdoor temperature source are enabled;
-  - a writable Enable coil is a `switch` (`SWITCHES`, with `toggle`), category `config`,
-    instead of a `binary_sensor`. Cooling, the pool and mix valve 1 are enabled, since a
-    user reaches for them; the rest (external additional heater, fixed supply set point,
-    current limitation) is disabled. The coils the library keeps read-only (hardware and
-    protection) stay binary sensors. A test holds every switch to a writable coil;
+  - a writable Enable coil is a `switch` (`SWITCHES`, with `toggle`), category `config`
+    and disabled, instead of a `binary_sensor`. Not the coils that make an optional part
+    present (the library's `PARTS`: mix valve 1 11, HGW 6, cooling 10 and 33, pool 28,
+    electric meter 26): turned off, the part vanishes at the next setup and its switch
+    with it, so nothing in Home Assistant could turn it back on. Those stay binary
+    sensors, as do the coils the library keeps read-only (hardware and protection). A test
+    holds every switch to a writable coil that isn't one of those;
   - flags: one `binary_sensor` per member;
   - holding registers (settings): `sensor` with entity category `diagnostic`. As the
     library declares a setting writable, it becomes a `number`, `select`, `switch` or part

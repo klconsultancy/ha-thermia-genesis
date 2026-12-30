@@ -128,8 +128,6 @@ async def test_enabled_by_default(
         "sensor.heat_pump_unit_power_consumption",
         "sensor.heat_pump_unit_room_temperature",
         "sensor.thermia_genesis_running_demand_1",
-        "switch.cooling_active_cooling_enabled",
-        "switch.cooling_passive_cooling_enabled",
         "water_heater.hot_water",
     ]
 
