@@ -184,9 +184,6 @@
       "enable": {
         "name": "Enabled"
       },
-      "enable_active_cooling": {
-        "name": "Active cooling enabled"
-      },
       "enable_additional_heater_only": {
         "name": "Additional heater only enabled"
       },
@@ -202,38 +199,14 @@
       "enable_continuous_condenser_pump": {
         "name": "Continuous condenser pump enabled"
       },
-      "enable_current_limitation": {
-        "name": "Current limitation enabled"
-      },
       "enable_evaporator_freeze_protection": {
         "name": "Evaporator freeze protection enabled"
-      },
-      "enable_external_additional_heater": {
-        "name": "External additional heater enabled"
-      },
-      "enable_fixed_system_supply_set_point": {
-        "name": "Fixed supply line set point enabled"
       },
       "enable_flow_pressure_switch": {
         "name": "Flow pressure switch enabled"
       },
       "enable_hot_gas_pump": {
         "name": "Hot gas pump enabled"
-      },
-      "enable_internal_brine_pump_when_cooling": {
-        "name": "Internal brine pump in cooling enabled"
-      },
-      "enable_outdoor_temperature_dependent_cooling": {
-        "name": "Outdoor temperature dependent cooling enabled"
-      },
-      "enable_outdoor_temperature_dependent_external_heater": {
-        "name": "Outdoor temperature dependent external heater enabled"
-      },
-      "enable_passive_cooling": {
-        "name": "Passive cooling enabled"
-      },
-      "enable_pool": {
-        "name": "Enabled"
       },
       "enable_system_circulation_pump": {
         "name": "System circulation pump enabled"
@@ -405,6 +378,18 @@
       },
       "tap_water_top_sensor_alarm": {
         "name": "Hot water top sensor alarm"
+      },
+      "enable_active_cooling": {
+        "name": "Active cooling enabled"
+      },
+      "enable_passive_cooling": {
+        "name": "Passive cooling enabled"
+      },
+      "enable_pool": {
+        "name": "Enabled"
+      },
+      "enable_current_limitation": {
+        "name": "Current limitation enabled"
       }
     },
     "button": {
@@ -430,6 +415,20 @@
           "off": "Off",
           "standby": "Standby",
           "on_auto": "On (auto)"
+        }
+      },
+      "enabled_immersion_heater": {
+        "name": "Enabled immersion heater",
+        "state": {
+          "disabled": "Disabled",
+          "internal": "Internal"
+        }
+      },
+      "outdoor_temperature_source": {
+        "name": "Outdoor temperature source",
+        "state": {
+          "pt1000_sensor": "PT1000 sensor",
+          "bms": "BMS"
         }
       }
     },
@@ -574,13 +573,6 @@
       },
       "discharge_pipe_temperature": {
         "name": "Discharge pipe temperature"
-      },
-      "enabled_immersion_heater": {
-        "name": "Enabled immersion heater",
-        "state": {
-          "disabled": "Disabled",
-          "internal": "Internal"
-        }
       },
       "expansion_valve_opening_degree": {
         "name": "Expansion valve opening"
@@ -793,13 +785,6 @@
       },
       "outdoor_temperature": {
         "name": "Outdoor temperature"
-      },
-      "outdoor_temperature_source": {
-        "name": "Outdoor temperature source",
-        "state": {
-          "pt1000_sensor": "PT1000 sensor",
-          "bms": "BMS"
-        }
       },
       "passive_cooling_supply_set_point": {
         "name": "Passive cooling supply line set point"
@@ -1052,6 +1037,23 @@
       },
       "weighted_temperature": {
         "name": "Weighted temperature"
+      }
+    },
+    "switch": {
+      "enable_external_additional_heater": {
+        "name": "External additional heater enabled"
+      },
+      "enable_outdoor_temperature_dependent_external_heater": {
+        "name": "Outdoor temperature dependent external heater enabled"
+      },
+      "enable_fixed_system_supply_set_point": {
+        "name": "Fixed supply line set point enabled"
+      },
+      "enable_outdoor_temperature_dependent_cooling": {
+        "name": "Outdoor temperature dependent cooling enabled"
+      },
+      "enable_internal_brine_pump_when_cooling": {
+        "name": "Internal brine pump in cooling enabled"
       }
     }
   }

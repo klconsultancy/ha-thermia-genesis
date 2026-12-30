@@ -58,6 +58,18 @@ entry: its entities and their history are kept.
   first.
 - A **Reset alarms** button on the main device.
 - The **Operational mode** (off, standby, on auto) as a select on the main device.
+- Settings of the heat pump unit as selects, disabled by default: the **enabled immersion
+  heater** (disabled or internal) and the **outdoor temperature source** (PT1000 sensor or
+  BMS). Their writes haven't been tried on a pump; with the BMS source the outdoor
+  temperature reads 200 °C until a BMS writes it.
+- Switches (disabled by default) for the Enable settings of the heat pump unit and its
+  parts: the external additional heater and its outdoor-temperature dependence, the fixed
+  system supply set point, the outdoor-temperature dependence and brine pump of mix
+  valve 1's cooling, and the pool's external additional heater. Switch only what your
+  installation has; the pump doesn't check it against its installation. The Enable
+  settings that make a part present (mix valve 1, cooling, pool, electric meter) stay
+  read-only: turned off, the part would disappear from Home Assistant, and with it the
+  switch to turn it on again.
 - **Power consumption control** (disabled by default): the control mode (0–3) and the
   input power limit (kW) of the heat pump unit, for an automation that limits the pump's
   power. **Read this before you enable them.** What the mode values mean depends on the

@@ -10,12 +10,19 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import EntityCategory, UnitOfPower
 from modbus_connection.mock import MockModbusConnection
 from thermia_genesis import SUBSYSTEMS, ThermiaGenesis
+from thermia_genesis._pump import ENABLE_COILS
 from thermia_genesis.subsystem import Between, Field, MemberOf, Subsystem
 
 from custom_components.thermia_genesis import button, climate, water_heater
 from custom_components.thermia_genesis.const import PARTS
 from custom_components.thermia_genesis.descriptions import UNITS
-from custom_components.thermia_genesis.parts import BINARY_SENSORS, NUMBERS, SELECTS, SENSORS
+from custom_components.thermia_genesis.parts import (
+    BINARY_SENSORS,
+    NUMBERS,
+    SELECTS,
+    SENSORS,
+    SWITCHES,
+)
 
 # The parts whose every field has an entity; it grows with each part's pull request.
 COMPLETE = [
@@ -76,6 +83,7 @@ def described(part: str) -> list[str]:
         names.append(name if member is None else f"{name}.{member.name}")
     names.extend(d.field or d.key for d in SELECTS.get(part, ()))
     names.extend(d.field or d.key for d in NUMBERS.get(part, ()))
+    names.extend(d.field or d.key for d in SWITCHES.get(part, ()))
     # A climate or a button stands for the fields it writes (docs/design.md, Entities).
     names.extend(climate.FIELDS.get(part, ()))
     names.extend(button.FIELDS.get(part, ()))
@@ -256,3 +264,44 @@ def test_numbers_are_writable_ranges(part: str) -> None:
         assert isinstance(field.validator, Between), description.key
         unit = field.field.unit  # type: ignore[union-attr]
         assert description.native_unit_of_measurement == UNITS.get(unit), description.key
+
+
+@pytest.mark.parametrize("part", sorted(SWITCHES))
+def test_switches_are_writable_coils_with_a_name(part: str) -> None:
+    library = fields(part)
+    for description in SWITCHES[part]:
+        field = library[description.field or description.key]
+        assert field.space == "coil", description.key
+        assert field.writable, description.key
+        assert description.entity_category is EntityCategory.CONFIG, description.key
+        assert "name" in STRINGS["entity"]["switch"][description.translation_key], description.key
+
+
+# The Enable coils that decide whether the library finds an optional part (its PARTS); a
+# private name, read here so a coil the library adds is covered too.
+PRESENCE_COILS = set(ENABLE_COILS)
+
+
+@pytest.mark.parametrize("part", sorted(SWITCHES))
+def test_no_switch_turns_off_the_coil_that_makes_its_part_present(part: str) -> None:
+    # Turned off, the part would vanish at the next setup, and its switch with it.
+    library = fields(part)
+    for description in SWITCHES[part]:
+        address = library[description.field or description.key].field.address
+        assert address not in PRESENCE_COILS, description.key
+
+
+def test_the_presence_coils_stay_readable_as_binary_sensors() -> None:
+    keys = {
+        (part, description.key)
+        for part, descriptions in BINARY_SENSORS.items()
+        for description in descriptions
+    }
+    assert {
+        ("mix_valve_1", "enable"),
+        ("hgw", "enable"),
+        ("cooling", "enable_active_cooling"),
+        ("cooling", "enable_passive_cooling"),
+        ("pool", "enable_pool"),
+        ("electric_meter", "enable_current_limitation"),
+    } <= keys

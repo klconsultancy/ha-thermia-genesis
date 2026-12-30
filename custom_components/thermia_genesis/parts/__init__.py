@@ -16,7 +16,7 @@ from . import (
 )
 
 if TYPE_CHECKING:
-    from ..descriptions import BinarySensor, Number, Select, Sensor
+    from ..descriptions import BinarySensor, Number, Select, Sensor, Switch
 
 # The sensors and binary sensors of each part, by the part's attribute on ThermiaGenesis.
 SENSORS: dict[str, tuple[Sensor, ...]] = {
@@ -43,9 +43,16 @@ BINARY_SENSORS: dict[str, tuple[BinarySensor, ...]] = {
     "tap_water": tap_water.BINARY_SENSORS,
 }
 SELECTS: dict[str, tuple[Select, ...]] = {
+    "heat_pump": heat_pump.SELECTS,
     "status": status.SELECTS,
 }
 NUMBERS: dict[str, tuple[Number, ...]] = {
     "heat_pump": heat_pump.NUMBERS,
     "tap_water": tap_water.NUMBERS,
+}
+SWITCHES: dict[str, tuple[Switch, ...]] = {
+    "heat": heat.SWITCHES,
+    "heat_pump": heat_pump.SWITCHES,
+    "mix_valve_1": mix_valve_1.SWITCHES,
+    "pool": pool.SWITCHES,
 }

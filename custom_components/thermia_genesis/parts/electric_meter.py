@@ -38,4 +38,7 @@ SENSORS: tuple[Sensor, ...] = (
     meter_energy("meter_value"),
 )
 
-BINARY_SENSORS: tuple[BinarySensor, ...] = (enabled_setting("enable_current_limitation"),)
+BINARY_SENSORS: tuple[BinarySensor, ...] = (
+    # Settings: the coil that makes the part present, so no switch (docs/design.md)
+    enabled_setting("enable_current_limitation"),
+)

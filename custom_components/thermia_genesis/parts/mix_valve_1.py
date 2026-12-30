@@ -5,6 +5,7 @@ from thermia_genesis.v17_1.enums import MixValveMode
 from ..descriptions import (
     BinarySensor,
     Sensor,
+    Switch,
     alarm,
     enabled_setting,
     enumeration,
@@ -12,6 +13,7 @@ from ..descriptions import (
     running,
     setting,
     temperature,
+    toggle,
 )
 
 SENSORS: tuple[Sensor, ...] = (
@@ -36,12 +38,15 @@ SENSORS: tuple[Sensor, ...] = (
 BINARY_SENSORS: tuple[BinarySensor, ...] = (
     # Settings
     enabled_setting("enable"),
-    enabled_setting("enable_outdoor_temperature_dependent_cooling"),
-    enabled_setting("enable_internal_brine_pump_when_cooling"),
     # Alarms
     alarm("supply_line_sensor_alarm"),
     alarm("supply_temperature_deviation_alarm"),
     # Running
     running("circulation_pump_control_signal"),
     running("producing_passive_cooling"),
+)
+
+SWITCHES: tuple[Switch, ...] = (
+    toggle("enable_outdoor_temperature_dependent_cooling"),
+    toggle("enable_internal_brine_pump_when_cooling"),
 )

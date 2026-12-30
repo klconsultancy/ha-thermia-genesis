@@ -60,6 +60,7 @@ async def setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
         Platform.CLIMATE,
         Platform.NUMBER,
         Platform.SELECT,
+        Platform.SWITCH,
         Platform.WATER_HEATER,
     ],
 )

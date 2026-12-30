@@ -21,6 +21,7 @@ PLATFORMS: list[Platform] = [
     Platform.NUMBER,
     Platform.SELECT,
     Platform.SENSOR,
+    Platform.SWITCH,
     Platform.WATER_HEATER,
 ]
 
@@ -86,7 +87,28 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ThermiaGenesisConfigEn
             (Platform.BINARY_SENSOR, "status_running_demands_anti_legionella"),
         ],
     )
-    hass.config_entries.async_update_entry(entry, minor_version=3)
+    # 1.4: the enum settings that became selects, and the coils that became switches.
+    _async_remove_entities(
+        hass,
+        entry,
+        [
+            (Platform.SENSOR, "heat_pump_enabled_immersion_heater"),
+            (Platform.SENSOR, "heat_pump_outdoor_temperature_source"),
+            (Platform.BINARY_SENSOR, "heat_enable_fixed_system_supply_set_point"),
+            (Platform.BINARY_SENSOR, "heat_pump_enable_external_additional_heater"),
+            (
+                Platform.BINARY_SENSOR,
+                "heat_pump_enable_outdoor_temperature_dependent_external_heater",
+            ),
+            (
+                Platform.BINARY_SENSOR,
+                "mix_valve_1_enable_outdoor_temperature_dependent_cooling",
+            ),
+            (Platform.BINARY_SENSOR, "mix_valve_1_enable_internal_brine_pump_when_cooling"),
+            (Platform.BINARY_SENSOR, "pool_enable_external_additional_heater"),
+        ],
+    )
+    hass.config_entries.async_update_entry(entry, minor_version=4)
     return True
 
 

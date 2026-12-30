@@ -141,7 +141,7 @@ entities.
   Like the library's consistency test, it lists the parts it holds complete; each part's
   pull request adds its part.
 - Each part declares its entities in its own module, `parts/<part>.py` (`SENSORS`,
-  `BINARY_SENSORS`, `SELECTS`, `NUMBERS`), with the helpers of `descriptions.py`
+  `BINARY_SENSORS`, `SELECTS`, `NUMBERS`, `SWITCHES`), with the helpers of `descriptions.py`
   (`temperature`, `setting`, `alarm`, `running`, `choice`, `adjustable`, ...), so a part
   reads as one list; `parts/__init__.py` registers each part once per platform. The field
   name is the `key` and the translation key.
@@ -165,14 +165,24 @@ entities.
     of the library's `MemberOf` validator, as lowercase names with translations. A test
     holds every select to a writable field with a `MemberOf`. A select has category
     `config`, which keeps it off the generated dashboard, where the operational mode's Off
-    would be a tap away; the operational mode is enabled, the rest disabled;
+    would be a tap away; only the operational mode is enabled. The enabled immersion heater
+    and the outdoor temperature source are disabled: their writes have not been tried on a
+    pump, and the BMS source reads 200 °C until a BMS writes the temperature;
+  - a writable Enable coil is a `switch` (`SWITCHES`, with `toggle`), category `config`
+    and disabled, instead of a `binary_sensor`. Not the coils that make an optional part
+    present (the library's `PARTS`: mix valve 1 11, HGW 6, cooling 10 and 33, pool 28,
+    electric meter 26): turned off, the part vanishes at the next setup and its switch
+    with it, so nothing in Home Assistant could turn it back on. Those stay binary
+    sensors, as do the coils the library keeps read-only (hardware and protection). A test
+    holds every switch to a writable coil that isn't one of those;
   - flags: one `binary_sensor` per member;
   - holding registers (settings): `sensor` with entity category `diagnostic`. As the
     library declares a setting writable, it becomes a `number`, `select`, `switch` or part
     of a `climate` entity (milestone 0.3.0), and the old sensor goes. A config entry
     migration removes it: each release that removes entities raises the entry's minor
     version, so it runs once per entry; 1.2 and 1.3 hold the removals of 0.3.0 (1.3 the
-    climate of 0.3.0-rc.1, which sat on the heating device). Every step runs again from
+    climate of 0.3.0-rc.1, which sat on the heating device), 1.4 those of the selects and
+    switches that follow lib 0.7.0. Every step runs again from
     any older version, which is safe since removing is. Once in core,
     removing an entity would need a deprecation period with a repair issue first.
 - One climate for the house (enabled, on the pump's main device, named after it:
@@ -285,8 +295,9 @@ entities.
   never where the user did; enabled-by-default only reaches new registry entries.
   Everything else (queued demands, PID values, the other flags, settings, individual
   alarms) is disabled by default.
-- Coils and holding registers (settings) and the alarm inputs have entity category
-  `diagnostic`; a setting has no state class, so it stays out of the long-term statistics.
+- Read-only coils and holding registers (settings) and the alarm inputs have entity category
+  `diagnostic`; a writable setting (number, select, switch) has `config`. A setting has no
+  state class, so it stays out of the long-term statistics.
 - Entity names come from translations (`has_entity_name`), in English and Dutch.
 
 ## Diagnostics
