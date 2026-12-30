@@ -220,8 +220,15 @@ entities.
   number, not a select: what 0–3 mean depends on the controller's power consumption
   control mode (SG-Ready or PL/LU), which an installer sets and Modbus can't read, so
   options can't be named honestly (library errata). The README warns about it and lists
-  both meanings. Still to verify on the reference pump: whether the limit covers the
-  immersion heater, and whether it lapses when the BMS stops writing. A user can show the
+  both meanings and what the reference pump showed in PL/LU mode (issue 45): write 125
+  before 124 (125 reads 0.0 kW out of the box), both are volatile (a power cycle resets
+  them, so nothing wears out and a power cut leaves the pump in normal mode), the limit
+  must stay above the compressor's lowest gear (about 0.4 kW heating, 0.9 kW hot water) or
+  the compressor stops for a 300 to 674 s restart delay in which the 4 kW immersion heater
+  can take over hot water, and lifting the limit once stopped a running compressor. Still
+  to verify: whether an active limit keeps the immersion heater out, a timeout beyond 18
+  minutes, Load-Up and the SG-Ready EVU block. The integration writes nothing by itself,
+  so it does not restore a limit after a restart; that is the consumer's job. A user can show the
   limit in W; Home Assistant then passes unrounded kW (2549 W as 2.549), which the
   rounding to the register's resolution also covers.
 - The heat pump unit's power output and consumed power (input 157/158) come in kW and are
