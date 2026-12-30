@@ -7,7 +7,6 @@ resolution-markers = [
 ]
 
 [manifest]
-overrides = [{ name = "pillow", specifier = ">=13.0.0" }]
 excludes = ["orjson"]
 
 [[package]]

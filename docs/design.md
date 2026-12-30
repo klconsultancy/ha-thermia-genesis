@@ -22,8 +22,9 @@ entities.
 
 ## Home Assistant version
 
-- Minimum 2026.11.0 (`hacs.json`): the climate and the water heater use the `native_*`
-  temperature API, which 2026.11 introduced (the old one stops working in 2027.11).
+- Minimum 2026.12.2 (`hacs.json`): the climate and the water heater use the `native_*`
+  temperature API, which 2026.11 introduced (the old one stops working in 2027.11), and
+  2026.12.2 is the first release without the vulnerable `orjson` pin.
   `homeassistant.components.modbus.async_get_unit` exists since 2026.9, but 2026.9 ships
   `modbus-connection` 4.10.0, which lacks the `Device` model the library builds on;
   4.12.3, the library's lower bound, came with 2026.10.0.
@@ -310,9 +311,10 @@ entities.
   of the tested Home Assistant release; Renovate leaves them alone, and a test compares
   them with the installed `modbus` manifest, so a new `pytest-homeassistant` (a newer Home
   Assistant) fails until they follow, by hand on Renovate's branch.
-- Tests run on Home Assistant 2026.12, above the 2026.11 minimum, because 2026.11's `orjson`
-  pin has open advisories. 2026.12.2 swapped it for the `meteorjson` fork, and
-  `exclude-dependencies = ["orjson"]` keeps the old name out of the lock.
+- The minimum is the first release of the series the tests run on, so the promise equals
+  what is tested. 2026.11's `orjson` pin has open advisories; 2026.12.2 swapped it for the
+  `meteorjson` fork, and `exclude-dependencies = ["orjson"]` keeps the old name out of the
+  lock until a Home Assistant release drops `orjson` from its requirements.
 - `translations/en.json` is `strings.json` with its references resolved, and the Dutch
   translation has exactly its keys; tests check both.
 - uv (with a committed `uv.lock`; the project is not a package), ruff (`ALL` rules), mypy

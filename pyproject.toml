@@ -30,11 +30,9 @@ dev = [
 required-version = "==0.13.7"
 # Not a Python package: Home Assistant loads custom_components/ from its config directory.
 package = false
-# homeassistant pins Pillow 12.3.0, which has open advisories. This environment only runs the
-# tests (Home Assistant brings its own Pillow at runtime), so take the fixed release here.
-override-dependencies = ["pillow>=13.0.0"]
 # Home Assistant 2026.12.2 replaced orjson by the meteorjson fork, which provides the
-# `orjson` module itself; the vulnerable orjson 3.13.0 stays in its metadata only.
+# `orjson` module itself; the vulnerable orjson 3.13.0 stays in its metadata only. Remove
+# this once a Home Assistant release drops `orjson` from its requirements.
 exclude-dependencies = ["orjson"]
 
 [tool.ruff]
