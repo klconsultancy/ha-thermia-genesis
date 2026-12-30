@@ -13,7 +13,7 @@ Home Assistant's own Modbus connection.
 
 ## Requirements
 
-- Home Assistant 2026.10 or later
+- Home Assistant 2026.12.2 or later
 - A heat pump with Genesis firmware 17.1 or 18.0 and Modbus TCP enabled
 
 ## Installation
