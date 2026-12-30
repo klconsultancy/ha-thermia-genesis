@@ -178,8 +178,8 @@ BINARY_SENSORS: tuple[BinarySensor, ...] = (
 )
 
 SELECTS: tuple[Select, ...] = (
-    choice("enabled_immersion_heater", enabled=True),
-    choice("outdoor_temperature_source", enabled=True),
+    choice("enabled_immersion_heater"),
+    choice("outdoor_temperature_source"),
 )
 
 SWITCHES: tuple[Switch, ...] = (

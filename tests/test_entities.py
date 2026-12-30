@@ -111,8 +111,6 @@ async def test_enabled_by_default(
         "button.thermia_genesis_reset_alarms",
         "climate.thermia_genesis",
         "number.hot_water_reheat_below",
-        "select.heat_pump_unit_enabled_immersion_heater",
-        "select.heat_pump_unit_outdoor_temperature_source",
         "select.thermia_genesis_operational_mode",
         "sensor.heat_pump_unit_brine_in_temperature",
         "sensor.heat_pump_unit_brine_out_temperature",

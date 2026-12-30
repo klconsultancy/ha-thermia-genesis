@@ -10,6 +10,7 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import EntityCategory, UnitOfPower
 from modbus_connection.mock import MockModbusConnection
 from thermia_genesis import SUBSYSTEMS, ThermiaGenesis
+from thermia_genesis._pump import ENABLE_COILS
 from thermia_genesis.subsystem import Between, Field, MemberOf, Subsystem
 
 from custom_components.thermia_genesis import button, climate, water_heater
@@ -276,8 +277,9 @@ def test_switches_are_writable_coils_with_a_name(part: str) -> None:
         assert "name" in STRINGS["entity"]["switch"][description.translation_key], description.key
 
 
-# The Enable coils that decide whether the library finds an optional part (its PARTS).
-PRESENCE_COILS = {6, 10, 11, 26, 28, 33}
+# The Enable coils that decide whether the library finds an optional part (its PARTS); a
+# private name, read here so a coil the library adds is covered too.
+PRESENCE_COILS = set(ENABLE_COILS)
 
 
 @pytest.mark.parametrize("part", sorted(SWITCHES))

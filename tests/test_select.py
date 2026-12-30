@@ -170,6 +170,7 @@ def entity_id_of(entity_registry: er.EntityRegistry, platform: str, unique_id: s
     return found
 
 
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
 @pytest.mark.parametrize(
     ("key", "register", "option", "value"),
     [

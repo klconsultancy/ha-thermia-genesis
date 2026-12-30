@@ -165,8 +165,9 @@ entities.
     of the library's `MemberOf` validator, as lowercase names with translations. A test
     holds every select to a writable field with a `MemberOf`. A select has category
     `config`, which keeps it off the generated dashboard, where the operational mode's Off
-    would be a tap away; the operational mode, the enabled immersion heater and the
-    outdoor temperature source are enabled;
+    would be a tap away; only the operational mode is enabled. The enabled immersion heater
+    and the outdoor temperature source are disabled: their writes have not been tried on a
+    pump, and the BMS source reads 200 °C until a BMS writes the temperature;
   - a writable Enable coil is a `switch` (`SWITCHES`, with `toggle`), category `config`
     and disabled, instead of a `binary_sensor`. Not the coils that make an optional part
     present (the library's `PARTS`: mix valve 1 11, HGW 6, cooling 10 and 33, pool 28,
@@ -279,7 +280,7 @@ entities.
   refresh.
 - Enabled by default: the climate, the hot water heater and its reheat-below
   temperature, the measured temperatures of the heating circuit (brine and condenser in
-  and out, discharge pipe, outdoor, room), operational mode, the enabled immersion heater and the outdoor temperature source (selects), running demand
+  and out, discharge pipe, outdoor, room), operational mode (a select), running demand
   1, compressor gear, speed, operating hours and whether it runs, heat output and power
   consumption, the immersion heater step and whether the external heater runs, and the
   electric meter's phase powers. The refrigerant circuit
