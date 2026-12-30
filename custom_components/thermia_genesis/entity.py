@@ -6,21 +6,14 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import EntityDescription
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from thermia_genesis import GROUPS
 
 from .const import DOMAIN
 from .coordinator import ThermiaGenesisCoordinator
 
 if TYPE_CHECKING:
     from thermia_genesis import ThermiaGenesis
-    from thermia_genesis.subsystem import Field, Space, Subsystem
-
-# The register space of a field, as the coordinator's UpdateReport names it.
-GROUPS: dict[Space, str] = {
-    "coil": "coils",
-    "discrete": "discrete_inputs",
-    "input": "input_registers",
-    "holding": "holding_registers",
-}
+    from thermia_genesis.subsystem import Field, Subsystem
 
 # Status belongs to the pump's own device rather than to a device of its own.
 MAIN_DEVICE_PARTS = {"status"}
@@ -36,18 +29,6 @@ class ThermiaGenesisEntityDescription(EntityDescription):
     def field_name(self) -> str:
         """The name of the library field this entity shows."""
         return self.field or self.key
-
-
-def to_register(field: Field[Any], value: float) -> float:
-    """Round ``value`` to ``field``'s resolution, an int for a whole-number register.
-
-    Home Assistant converts units (°F to °C) and passes numbers as floats without rounding,
-    which the library refuses for a value finer than the register.
-    """
-    resolution = field.resolution or 1
-    if resolution >= 1:
-        return round(value / resolution) * int(resolution)
-    return round(round(value / resolution) * resolution, 6)
 
 
 def field_value(pump: ThermiaGenesis, part: str, field: str) -> Any:  # noqa: ANN401

@@ -6,7 +6,7 @@ from homeassistant.components.number import NumberEntity
 from homeassistant.exceptions import ServiceValidationError
 
 from .const import DOMAIN
-from .entity import ThermiaGenesisEntity, to_register
+from .entity import ThermiaGenesisEntity
 from .parts import NUMBERS
 
 if TYPE_CHECKING:
@@ -67,7 +67,7 @@ class ThermiaGenesisNumber(ThermiaGenesisEntity, NumberEntity):
         A value that must stay below another field is checked against that field as last
         written, since a write reads back only after the cooldown.
         """
-        value = to_register(self._field, value)
+        value = self._field.round(value)
         below = self.entity_description.below
 
         def check() -> None:

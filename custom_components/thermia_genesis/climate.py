@@ -12,6 +12,7 @@ from homeassistant.components.climate.const import (
 from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from thermia_genesis import GROUPS
 from thermia_genesis.subsystem import Between
 from thermia_genesis.v17_1.enums import RunningDemands
 from thermia_genesis.v17_1.heat import Heat
@@ -19,7 +20,6 @@ from thermia_genesis.v17_1.heat_pump_unit import HeatPumpUnit
 
 from .const import DOMAIN
 from .coordinator import ThermiaGenesisCoordinator
-from .entity import GROUPS, to_register
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -123,7 +123,7 @@ class ThermiaGenesisHeating(CoordinatorEntity[ThermiaGenesisCoordinator], Climat
         if (hvac_mode := kwargs.get(ATTR_HVAC_MODE)) is not None:
             await self.async_handle_set_hvac_mode_service(hvac_mode)
         field = Heat.comfort_wheel_setting
-        value = to_register(field, kwargs[ATTR_TEMPERATURE])
+        value = field.round(kwargs[ATTR_TEMPERATURE])
         await self.coordinator.async_write(self.coordinator.pump.heat, field, value)
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:

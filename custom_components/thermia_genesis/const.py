@@ -1,5 +1,7 @@
 """Constants of the Thermia Genesis integration."""
 
+from thermia_genesis import SUBSYSTEMS
+
 DOMAIN = "thermia_genesis"
 
 CONF_UNIT_ID = "unit_id"
@@ -13,15 +15,6 @@ MANUFACTURER = "Thermia"
 MODEL = "Genesis"
 
 # The pump's parts, by their attribute on ThermiaGenesis; each one present gets a device.
-# Status belongs to the pump itself.
-PARTS = (
-    "heat_pump",
-    "heat",
-    "mix_valve_1",
-    "tap_water",
-    "hgw",
-    "cooling",
-    "pool",
-    "electric_meter",
-    "energy_statistics",
-)
+# Status belongs to the pump itself, so it has none. Taken from the library, so a part it
+# adds gets a device.
+PARTS = tuple(part for part in SUBSYSTEMS if part != "status")

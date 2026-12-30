@@ -9,7 +9,7 @@ import pytest
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import EntityCategory, UnitOfPower
 from modbus_connection.mock import MockModbusConnection
-from thermia_genesis import ThermiaGenesis
+from thermia_genesis import SUBSYSTEMS, ThermiaGenesis
 from thermia_genesis.subsystem import Between, Field, MemberOf, Subsystem
 
 from custom_components.thermia_genesis import button, climate, water_heater
@@ -95,7 +95,9 @@ def expected(part: str) -> list[str]:
 
 
 def test_parts_are_the_library_parts() -> None:
-    assert set(CLASSES) == {*PARTS, "status"}
+    # A part the library adds without entities here shows as a failure, not as a silent gap.
+    assert set(CLASSES) == set(SUBSYSTEMS)
+    assert set(PARTS) == set(SUBSYSTEMS) - {"status"}
     assert set(SENSORS) | set(BINARY_SENSORS) <= set(CLASSES)
 
 

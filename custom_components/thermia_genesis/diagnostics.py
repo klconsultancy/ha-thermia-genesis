@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_HOST
 from modbus_connection.exceptions import ModbusError
-from thermia_genesis.cli import dump
+from thermia_genesis import dump
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
