@@ -1,5 +1,7 @@
 """The Thermia Genesis integration."""
 
+from typing import Any
+
 from homeassistant.components.modbus import async_get_unit
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant, callback
@@ -7,7 +9,6 @@ from homeassistant.exceptions import ConfigEntryError, HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
-from homeassistant.helpers.typing import UNDEFINED
 from modbus_connection import ModbusTcpParams
 
 from .const import CONF_UNIT_ID, DOMAIN, MANUFACTURER, MODEL, PARTS
@@ -137,14 +138,15 @@ def _async_update_devices(hass: HomeAssistant, entry: ThermiaGenesisConfigEntry)
     pump = entry.runtime_data.pump
     registry = dr.async_get(hass)
     firmware = pump.firmware_version
+    # A read that missed the firmware keeps the version registered before.
+    version: dict[str, Any] = {} if firmware is None else {"sw_version": str(firmware)}
     main = registry.async_get_or_create(
         config_entry_id=entry.entry_id,
         identifiers={(DOMAIN, entry.entry_id)},
         manufacturer=MANUFACTURER,
         model=MODEL,
         name=entry.title,
-        # A read that missed the firmware keeps the version registered before.
-        sw_version=UNDEFINED if firmware is None else str(firmware),
+        **version,
     )
     wanted = {main.id}
     for part in PARTS:

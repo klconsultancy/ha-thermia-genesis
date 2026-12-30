@@ -16,6 +16,7 @@ from modbus_connection.exceptions import (
 )
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
+import custom_components.thermia_genesis as integration
 from custom_components.thermia_genesis.const import CONF_UNIT_ID, DOMAIN
 
 if TYPE_CHECKING:
@@ -287,6 +288,11 @@ async def test_keeps_the_firmware_and_its_issue_when_a_read_misses_it(
     assert devices(hass, entry)[""].sw_version == "18.1.11"
     issues = ir.async_get(hass)
     assert issues.async_get_issue(DOMAIN, f"unsupported_firmware_{entry.entry_id}") is not None
+
+
+def test_uses_no_undefined_alias() -> None:
+    # `homeassistant.helpers.typing.UNDEFINED` is deprecated and goes in Home Assistant 2027.12.
+    assert not hasattr(integration, "UNDEFINED")
 
 
 async def test_removing_the_entry_removes_its_repair_issue(
