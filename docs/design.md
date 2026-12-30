@@ -141,7 +141,7 @@ entities.
   Like the library's consistency test, it lists the parts it holds complete; each part's
   pull request adds its part.
 - Each part declares its entities in its own module, `parts/<part>.py` (`SENSORS`,
-  `BINARY_SENSORS`, `SELECTS`, `NUMBERS`), with the helpers of `descriptions.py`
+  `BINARY_SENSORS`, `SELECTS`, `NUMBERS`, `SWITCHES`), with the helpers of `descriptions.py`
   (`temperature`, `setting`, `alarm`, `running`, `choice`, `adjustable`, ...), so a part
   reads as one list; `parts/__init__.py` registers each part once per platform. The field
   name is the `key` and the translation key.
@@ -279,7 +279,7 @@ entities.
   refresh.
 - Enabled by default: the climate, the hot water heater and its reheat-below
   temperature, the measured temperatures of the heating circuit (brine and condenser in
-  and out, discharge pipe, outdoor, room), operational mode (a select), running demand
+  and out, discharge pipe, outdoor, room), operational mode, the enabled immersion heater and the outdoor temperature source (selects), running demand
   1, compressor gear, speed, operating hours and whether it runs, heat output and power
   consumption, the immersion heater step and whether the external heater runs, and the
   electric meter's phase powers. The refrigerant circuit
@@ -294,8 +294,9 @@ entities.
   never where the user did; enabled-by-default only reaches new registry entries.
   Everything else (queued demands, PID values, the other flags, settings, individual
   alarms) is disabled by default.
-- Coils and holding registers (settings) and the alarm inputs have entity category
-  `diagnostic`; a setting has no state class, so it stays out of the long-term statistics.
+- Read-only coils and holding registers (settings) and the alarm inputs have entity category
+  `diagnostic`; a writable setting (number, select, switch) has `config`. A setting has no
+  state class, so it stays out of the long-term statistics.
 - Entity names come from translations (`has_entity_name`), in English and Dutch.
 
 ## Diagnostics
