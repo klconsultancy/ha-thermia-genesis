@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/klconsultancy/ha-thermia-genesis/compare/v0.3.0...v0.4.0) (2026-12-30)
+
+
+### Features
+
+* add switches for the Enable coils and selects for the immersion heater and outdoor temperature source ([#80](https://github.com/klconsultancy/ha-thermia-genesis/issues/80)) ([d5bdedb](https://github.com/klconsultancy/ha-thermia-genesis/commit/d5bdedb2397d03175d71a0a8e491cc195b75e9f0))
+
 ## [0.3.0](https://github.com/klconsultancy/ha-thermia-genesis/compare/v0.2.0...v0.3.0) (2026-12-30)
 
 
