@@ -9,10 +9,11 @@ from homeassistant.components.binary_sensor import (
 from homeassistant.components.binary_sensor.const import BinarySensorDeviceClass
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from thermia_genesis import GROUPS
 
 from .const import DOMAIN
 from .coordinator import ThermiaGenesisCoordinator
-from .entity import GROUPS, ThermiaGenesisEntity, field_value
+from .entity import ThermiaGenesisEntity, field_value
 from .parts import BINARY_SENSORS
 
 if TYPE_CHECKING:

@@ -12,13 +12,13 @@ from homeassistant.const import ATTR_TEMPERATURE, STATE_OFF, UnitOfTemperature
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from thermia_genesis import GROUPS
 from thermia_genesis.subsystem import Between
 from thermia_genesis.v17_1.heat_pump_unit import HeatPumpUnit
 from thermia_genesis.v17_1.tap_water import TapWater
 
 from .const import DOMAIN
 from .coordinator import ThermiaGenesisCoordinator
-from .entity import GROUPS, to_register
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -110,7 +110,7 @@ class ThermiaGenesisHotWater(CoordinatorEntity[ThermiaGenesisCoordinator], Water
         The start is the one last written, since a write reads back only after the cooldown.
         """
         tap_water = self.coordinator.pump.tap_water
-        stop = to_register(TapWater.stop_temperature, kwargs[ATTR_TEMPERATURE])
+        stop = TapWater.stop_temperature.round(kwargs[ATTR_TEMPERATURE])
 
         def check() -> None:
             start = self.coordinator.latest(tap_water, TapWater.start_temperature)
