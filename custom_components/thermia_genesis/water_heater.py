@@ -122,6 +122,17 @@ class ThermiaGenesisHotWater(CoordinatorEntity[ThermiaGenesisCoordinator], Water
                 )
 
         # Refuse a stop before changing the operation mode, so a refusal changes nothing.
+        # Home Assistant checks no range for a water heater, so the range is checked here.
+        if not self.min_temp <= stop <= self.max_temp:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="stop_out_of_range",
+                translation_placeholders={
+                    "min": str(self.min_temp),
+                    "max": str(self.max_temp),
+                    "stop": str(stop),
+                },
+            )
         check()
         if (operation_mode := kwargs.get(ATTR_OPERATION_MODE)) is not None:
             await self.async_handle_set_operation_mode(operation_mode)

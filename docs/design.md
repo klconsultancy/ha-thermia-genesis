@@ -106,7 +106,9 @@ entities.
   the following 10 seconds share one read after that cooldown.
 - An entity validates first: it sets min and max from the library's validator (and options
   for a select), so Home Assistant refuses a bad value in the user's language. Its step is
-  a multiple of the register's resolution, and it rounds a value to that resolution.
+  a multiple of the register's resolution, and it rounds a value to that resolution. The
+  water heater is the exception: Home Assistant checks no range for it, so it checks the
+  stop's range itself (`stop_out_of_range`).
 - A value the library still refuses (`ValueError`) raises `ServiceValidationError` with the
   library's message. A write the pump fails, or a lost connection (`ModbusError`), raises
   `HomeAssistantError` with the error's type and message, so a timeout and a refusal can be
@@ -123,8 +125,8 @@ entities.
   waits for a poll in flight instead of landing between its read and the forgetting, and
   two checks across the same fields (the start number and the water heater) can't both
   pass before either writes. The refresh after a write runs outside the lock. A water
-  heater checks its stop before it changes the operation mode, so a refused stop changes
-  nothing. The `start_not_below_stop` message names the start and stop temperatures; a
+  heater checks its stop, the range and the start, before it changes the operation mode, so
+  a refused stop changes nothing. The `start_not_below_stop` message names the start and stop temperatures; a
   later `below` on another field needs its own message.
 - Tests write to the mock unit only, never to a real pump.
 
@@ -203,7 +205,8 @@ entities.
   not documented: on 2026-11-10 the weighted one read 44.8 °C, below the start of 45 °C,
   without a hot water demand. Operation `heat_pump` or `off` (and turn on/off)
   writes `heat_pump.enable_tap_water`; a `set_temperature` with an operation mode
-  validates and writes it first. A stop not above the start (as last written) is refused
+  validates the stop (range and start), then writes the mode first. A stop outside the range
+  is refused (`stop_out_of_range`), as is one not above the start as last written
   (`start_not_below_stop`). The start temperature is a number on the same device, named
   "Reheat below" ("Opwarmen onder"): the pump heats the water again once it drops below
   it (`number.hot_water_reheat_below`, enabled, step 0.5, below the stop). It is
