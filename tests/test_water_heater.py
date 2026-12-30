@@ -365,3 +365,15 @@ async def test_a_refused_stop_leaves_the_operation_mode(
         await set_stop(hass, 45.0, **{ATTR_OPERATION_MODE: STATE_OFF})
 
     assert pump_unit.coil[8] is True
+
+
+async def test_an_out_of_range_stop_leaves_the_operation_mode(
+    hass: HomeAssistant, entry: MockConfigEntry, pump_unit: MockModbusUnit
+) -> None:
+    await setup(hass, entry)
+
+    # Home Assistant checks no range for a water heater, so the library is what refuses 70.
+    with pytest.raises(ServiceValidationError):
+        await set_stop(hass, 70.0, **{ATTR_OPERATION_MODE: STATE_OFF})
+
+    assert pump_unit.coil[8] is True
