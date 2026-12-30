@@ -1155,7 +1155,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "thermia-genesis", specifier = "==0.7.0" }]
+requires-dist = [{ name = "thermia-genesis", specifier = "==0.7.1" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -2848,14 +2848,14 @@ wheels = [
 
 [[package]]
 name = "thermia-genesis"
-version = "0.7.0"
+version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "modbus-connection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/10/3b/b920a023721b4fa9c526e33bc6a0b8bff4cba183dd98f76eee30e39fad8c/thermia_genesis-0.7.0.tar.gz", hash = "sha256:32f73a1a12db16cdfa2b981b2b0b70a5e6dcd5efe71d5d527b7a441265cb8e00", size = 18320, upload-time = "2026-12-30T12:50:49.929Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b0/cf/0063980a36cd7a8de717eb7db2b5df04343c12b4c40c3f7c86dd4083f2ef/thermia_genesis-0.7.1.tar.gz", hash = "sha256:e17a86547aa4a7dd5eeca831688eeb2ca24b7fab65e200b3c92270542fb57fec", size = 18426, upload-time = "2026-12-30T14:26:42.125Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e8/a5/272580bb0cbd7cee98e1477343719e63c90887c1baf19ae5aae0ca42e8c5/thermia_genesis-0.7.0-py3-none-any.whl", hash = "sha256:5d0178f7a893a0bca879b9df5f8c877c7f4389e8170a80262104f46764e5fc2a", size = 25003, upload-time = "2026-12-30T12:50:48.954Z" },
+    { url = "https://files.pythonhosted.org/packages/68/d8/706544d709bdca41325bd091b076f05cd9f10d34f5e455a1805bad7189bd/thermia_genesis-0.7.1-py3-none-any.whl", hash = "sha256:9dd9290a9d4fd2bb22ef8157b44070364fac3076a3c1cf9bcf502a614cdebec7", size = 25108, upload-time = "2026-12-30T14:26:40.948Z" },
 ]
 
 [[package]]
