@@ -1,14 +1,17 @@
 """The heat pump unit (chapter 4): compressor, refrigerant circuit, pumps and heaters."""
 
 from homeassistant.components.sensor import SensorDeviceClass
-from thermia_genesis.v17_1.enums import ImmersionHeater, OutdoorTemperatureSource, SmartGridMode
+from thermia_genesis.v17_1.enums import SmartGridMode
 
 from ..descriptions import (
     BinarySensor,
     Number,
+    Select,
     Sensor,
+    Switch,
     adjustable,
     alarm,
+    choice,
     enabled_setting,
     enumeration,
     measurement,
@@ -20,6 +23,7 @@ from ..descriptions import (
     signal,
     temperature,
     temperature_delta,
+    toggle,
 )
 
 SENSORS: tuple[Sensor, ...] = (
@@ -86,14 +90,12 @@ SENSORS: tuple[Sensor, ...] = (
     setting("external_additional_heater_start"),
     setting("external_additional_heater_stop", precision=2),
     setting("external_heater_outdoor_temperature_limit", "°C", precision=1),
-    enumeration("enabled_immersion_heater", ImmersionHeater, diagnostic=True),
     setting("condenser_pump_lowest_allowed_speed", "%", precision=0),
     setting("brine_pump_lowest_allowed_speed", "%", precision=0),
     setting("condenser_pump_highest_allowed_speed", "%", precision=0),
     setting("brine_pump_highest_allowed_speed", "%", precision=0),
     setting("condenser_pump_standby_speed", "%", precision=0),
     setting("brine_pump_standby_speed", "%", precision=0),
-    enumeration("outdoor_temperature_source", OutdoorTemperatureSource, diagnostic=True),
     setting("bms_outdoor_temperature", "°C", precision=1),
     setting("maximum_phase_current", "A"),
     setting("compressor_current_hysteresis", "A"),
@@ -108,7 +110,6 @@ NUMBERS: tuple[Number, ...] = (
 
 BINARY_SENSORS: tuple[BinarySensor, ...] = (
     # Settings
-    enabled_setting("enable_external_additional_heater"),
     enabled_setting("enable_flow_pressure_switch"),
     enabled_setting("enable_brine_out_monitoring"),
     enabled_setting("enable_brine_pump_continuous_operation"),
@@ -116,7 +117,6 @@ BINARY_SENSORS: tuple[BinarySensor, ...] = (
     enabled_setting("enable_additional_heater_only"),
     enabled_setting("enable_variable_speed_condenser_pump"),
     enabled_setting("enable_variable_speed_brine_pump"),
-    enabled_setting("enable_outdoor_temperature_dependent_external_heater"),
     enabled_setting("enable_brine_in_monitoring"),
     enabled_setting("enable_evaporator_freeze_protection"),
     enabled_setting("enable_continuous_condenser_pump"),
@@ -175,4 +175,14 @@ BINARY_SENSORS: tuple[BinarySensor, ...] = (
     signal("stopping"),
     signal("ok_to_start"),
     signal("compressor_unable_to_speed_up"),
+)
+
+SELECTS: tuple[Select, ...] = (
+    choice("enabled_immersion_heater", enabled=True),
+    choice("outdoor_temperature_source", enabled=True),
+)
+
+SWITCHES: tuple[Switch, ...] = (
+    toggle("enable_external_additional_heater"),
+    toggle("enable_outdoor_temperature_dependent_external_heater"),
 )

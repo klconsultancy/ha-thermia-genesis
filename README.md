@@ -58,6 +58,12 @@ entry: its entities and their history are kept.
   first.
 - A **Reset alarms** button on the main device.
 - The **Operational mode** (off, standby, on auto) as a select on the main device.
+- Settings of the heat pump unit as selects: the **enabled immersion heater** (disabled or
+  internal) and the **outdoor temperature source** (PT1000 sensor or BMS).
+- Switches for the Enable settings of features you use: active and passive cooling, mix
+  valve 1 and the pool (enabled), and the external additional heater, the fixed supply
+  line set point and the current limitation (disabled by default). Switch only what your
+  installation has; the pump doesn't check it against its installation.
 - **Power consumption control** (disabled by default): the control mode (0–3) and the
   input power limit (kW) of the heat pump unit, for an automation that limits the pump's
   power. **Read this before you enable them.** What the mode values mean depends on the

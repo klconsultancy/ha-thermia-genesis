@@ -165,14 +165,21 @@ entities.
     of the library's `MemberOf` validator, as lowercase names with translations. A test
     holds every select to a writable field with a `MemberOf`. A select has category
     `config`, which keeps it off the generated dashboard, where the operational mode's Off
-    would be a tap away; the operational mode is enabled, the rest disabled;
+    would be a tap away; the operational mode, the enabled immersion heater and the
+    outdoor temperature source are enabled;
+  - a writable Enable coil is a `switch` (`SWITCHES`, with `toggle`), category `config`,
+    instead of a `binary_sensor`. Cooling, the pool and mix valve 1 are enabled, since a
+    user reaches for them; the rest (external additional heater, fixed supply set point,
+    current limitation) is disabled. The coils the library keeps read-only (hardware and
+    protection) stay binary sensors. A test holds every switch to a writable coil;
   - flags: one `binary_sensor` per member;
   - holding registers (settings): `sensor` with entity category `diagnostic`. As the
     library declares a setting writable, it becomes a `number`, `select`, `switch` or part
     of a `climate` entity (milestone 0.3.0), and the old sensor goes. A config entry
     migration removes it: each release that removes entities raises the entry's minor
     version, so it runs once per entry; 1.2 and 1.3 hold the removals of 0.3.0 (1.3 the
-    climate of 0.3.0-rc.1, which sat on the heating device). Every step runs again from
+    climate of 0.3.0-rc.1, which sat on the heating device), 1.4 those of the selects and
+    switches that follow lib 0.7.0. Every step runs again from
     any older version, which is safe since removing is. Once in core,
     removing an entity would need a deprecation period with a repair issue first.
 - One climate for the house (enabled, on the pump's main device, named after it:

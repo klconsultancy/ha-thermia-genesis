@@ -60,6 +60,7 @@ async def setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
         Platform.CLIMATE,
         Platform.NUMBER,
         Platform.SELECT,
+        Platform.SWITCH,
         Platform.WATER_HEATER,
     ],
 )
@@ -110,6 +111,8 @@ async def test_enabled_by_default(
         "button.thermia_genesis_reset_alarms",
         "climate.thermia_genesis",
         "number.hot_water_reheat_below",
+        "select.heat_pump_unit_enabled_immersion_heater",
+        "select.heat_pump_unit_outdoor_temperature_source",
         "select.thermia_genesis_operational_mode",
         "sensor.heat_pump_unit_brine_in_temperature",
         "sensor.heat_pump_unit_brine_out_temperature",
@@ -125,6 +128,8 @@ async def test_enabled_by_default(
         "sensor.heat_pump_unit_power_consumption",
         "sensor.heat_pump_unit_room_temperature",
         "sensor.thermia_genesis_running_demand_1",
+        "switch.cooling_active_cooling_enabled",
+        "switch.cooling_passive_cooling_enabled",
         "water_heater.hot_water",
     ]
 

@@ -5,13 +5,14 @@ from homeassistant.components.sensor import SensorDeviceClass
 from ..descriptions import (
     BinarySensor,
     Sensor,
+    Switch,
     alarm,
-    enabled_setting,
     measurement,
     running,
     setting,
     signal,
     temperature,
+    toggle,
 )
 
 
@@ -55,7 +56,6 @@ SENSORS: tuple[Sensor, ...] = (
 
 BINARY_SENSORS: tuple[BinarySensor, ...] = (
     # Settings
-    enabled_setting("enable_fixed_system_supply_set_point"),
     # Alarms
     alarm("system_supply_low_temperature_alarm"),
     alarm("system_supply_line_sensor_alarm"),
@@ -65,3 +65,5 @@ BINARY_SENSORS: tuple[BinarySensor, ...] = (
     # Signals
     signal("heating_season_active"),
 )
+
+SWITCHES: tuple[Switch, ...] = (toggle("enable_fixed_system_supply_set_point"),)

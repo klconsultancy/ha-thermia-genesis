@@ -16,6 +16,7 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
+from homeassistant.components.switch import SwitchEntityDescription
 from homeassistant.const import (
     PERCENTAGE,
     REVOLUTIONS_PER_MINUTE,
@@ -83,9 +84,17 @@ class ThermiaGenesisSelectEntityDescription(
     """A select for a writable enum field; its options come from the library's validator."""
 
 
+@dataclass(frozen=True, kw_only=True)
+class ThermiaGenesisSwitchEntityDescription(
+    ThermiaGenesisEntityDescription, SwitchEntityDescription
+):
+    """A switch for a writable coil."""
+
+
 type Sensor = ThermiaGenesisSensorEntityDescription
 type BinarySensor = ThermiaGenesisBinarySensorEntityDescription
 type Select = ThermiaGenesisSelectEntityDescription
+type Switch = ThermiaGenesisSwitchEntityDescription
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -228,6 +237,16 @@ def enabled_setting(key: str) -> BinarySensor:
         translation_key=key,
         entity_registry_enabled_default=False,
         entity_category=EntityCategory.DIAGNOSTIC,
+    )
+
+
+def toggle(key: str, *, enabled: bool = False) -> Switch:
+    """Describe a writable coil that turns something on or off, among the device's settings."""
+    return ThermiaGenesisSwitchEntityDescription(
+        key=key,
+        translation_key=key,
+        entity_registry_enabled_default=enabled,
+        entity_category=EntityCategory.CONFIG,
     )
 
 

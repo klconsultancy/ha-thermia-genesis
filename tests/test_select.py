@@ -162,3 +162,66 @@ async def test_an_entry_from_before_the_select_drops_the_sensor_it_replaces(
     await setup(hass, entry)
 
     assert entity_registry.async_get_entity_id("sensor", DOMAIN, unique_id) is None
+
+
+def entity_id_of(entity_registry: er.EntityRegistry, platform: str, unique_id: str) -> str:
+    found = entity_registry.async_get_entity_id(platform, DOMAIN, unique_id)
+    assert found is not None
+    return found
+
+
+@pytest.mark.parametrize(
+    ("key", "register", "option", "value"),
+    [
+        ("heat_pump_enabled_immersion_heater", 321, "disabled", 0),
+        ("heat_pump_outdoor_temperature_source", 117, "bms", 1),
+    ],
+)
+async def test_sets_a_setting_of_the_heat_pump(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    pump_unit: MockModbusUnit,
+    entity_registry: er.EntityRegistry,
+    key: str,
+    register: int,
+    option: str,
+    value: int,
+) -> None:
+    await setup(hass, entry)
+    entity_id = entity_id_of(entity_registry, "select", f"{entry.entry_id}_{key}")
+    entity = entity_registry.async_get(entity_id)
+    assert entity is not None
+    assert entity.entity_category is EntityCategory.CONFIG
+
+    await hass.services.async_call(
+        SELECT_DOMAIN,
+        SERVICE_SELECT_OPTION,
+        {ATTR_ENTITY_ID: entity_id, ATTR_OPTION: option},
+        blocking=True,
+    )
+
+    assert pump_unit.holding[register] == value
+
+
+async def test_an_entry_from_before_the_settings_drops_the_sensors_they_replace(
+    hass: HomeAssistant, unit: object, entity_registry: er.EntityRegistry
+) -> None:
+    del unit
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Thermia Genesis",
+        data={CONF_HOST: "192.0.2.10", CONF_PORT: 502, CONF_UNIT_ID: 1},
+        minor_version=3,
+    )
+    entry.add_to_hass(hass)
+    unique_ids = [
+        f"{entry.entry_id}_heat_pump_enabled_immersion_heater",
+        f"{entry.entry_id}_heat_pump_outdoor_temperature_source",
+    ]
+    for unique_id in unique_ids:
+        entity_registry.async_get_or_create("sensor", DOMAIN, unique_id, config_entry=entry)
+
+    await setup(hass, entry)
+
+    for unique_id in unique_ids:
+        assert entity_registry.async_get_entity_id("sensor", DOMAIN, unique_id) is None

@@ -1,7 +1,6 @@
 # serializer version: 1
 # name: test_an_optional_part_gets_its_entities[electric_meter]
   dict({
-    'binary_sensor.electric_meter_current_limitation_enabled': 'on',
     'sensor.electric_meter_energy': '123456.7',
     'sensor.electric_meter_energy_16_bit': '1234',
     'sensor.electric_meter_l1_current': '5.12',
@@ -16,6 +15,7 @@
     'sensor.electric_meter_l3_l1_voltage': '400.2',
     'sensor.electric_meter_l3_power': '-100',
     'sensor.electric_meter_l3_voltage': '231.2',
+    'switch.electric_meter_current_limitation_enabled': 'on',
   })
 # ---
 # name: test_an_optional_part_gets_its_entities[hgw]
@@ -29,9 +29,6 @@
 # name: test_an_optional_part_gets_its_entities[mix_valve_1]
   dict({
     'binary_sensor.mix_valve_1_circulation_pump': 'off',
-    'binary_sensor.mix_valve_1_enabled': 'on',
-    'binary_sensor.mix_valve_1_internal_brine_pump_in_cooling_enabled': 'off',
-    'binary_sensor.mix_valve_1_outdoor_temperature_dependent_cooling_enabled': 'off',
     'binary_sensor.mix_valve_1_passive_cooling': 'off',
     'binary_sensor.mix_valve_1_supply_line_sensor_alarm': 'off',
     'binary_sensor.mix_valve_1_supply_line_temperature_deviation_alarm': 'off',
@@ -50,13 +47,14 @@
     'sensor.mix_valve_1_supply_line_set_point': '32.0',
     'sensor.mix_valve_1_supply_line_temperature': '31.5',
     'sensor.mix_valve_1_valve_position': '42.0',
+    'switch.mix_valve_1_enabled': 'on',
+    'switch.mix_valve_1_internal_brine_pump_in_cooling_enabled': 'off',
+    'switch.mix_valve_1_outdoor_temperature_dependent_cooling_enabled': 'off',
   })
 # ---
 # name: test_an_optional_part_gets_its_entities[pool]
   dict({
     'binary_sensor.pool_directional_valve': 'on',
-    'binary_sensor.pool_enabled': 'on',
-    'binary_sensor.pool_external_additional_heater_enabled': 'off',
     'binary_sensor.pool_external_stop': 'off',
     'binary_sensor.pool_return_line_sensor_alarm': 'off',
     'sensor.pool_charge_set_point': '26.0',
@@ -68,6 +66,8 @@
     'sensor.pool_return_line_set_point': '27.0',
     'sensor.pool_return_line_temperature': '26.1',
     'sensor.pool_supply_line_temperature': '28.5',
+    'switch.pool_enabled': 'on',
+    'switch.pool_external_additional_heater_enabled': 'off',
   })
 # ---
 # name: test_entities[binary_sensor][binary_sensor.cooling_active_cooling_directional_valve-entry]
@@ -114,56 +114,6 @@
     }),
     'context': <ANY>,
     'entity_id': 'binary_sensor.cooling_active_cooling_directional_valve',
-    'last_changed': <ANY>,
-    'last_reported': <ANY>,
-    'last_updated': <ANY>,
-    'state': 'off',
-  })
-# ---
-# name: test_entities[binary_sensor][binary_sensor.cooling_active_cooling_enabled-entry]
-  EntityRegistryEntrySnapshot({
-    'aliases': list([
-      None,
-    ]),
-    'area_id': None,
-    'capabilities': None,
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_cooling')]>,
-    'disabled_by': None,
-    'domain': 'binary_sensor',
-    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
-    'entity_id': 'binary_sensor.cooling_active_cooling_enabled',
-    'has_entity_name': True,
-    'hidden_by': None,
-    'icon': None,
-    'id': <ANY>,
-    'labels': set({
-    }),
-    'name': None,
-    'object_id_base': 'Active cooling enabled',
-    'options': dict({
-    }),
-    'original_device_class': None,
-    'original_icon': None,
-    'original_name': 'Active cooling enabled',
-    'platform': 'thermia_genesis',
-    'previous_unique_id': None,
-    'suggested_object_id': None,
-    'supported_features': 0,
-    'translation_key': 'enable_active_cooling',
-    'unique_id': '01JTHERMIAGENESIS000000000_cooling_enable_active_cooling',
-    'unit_of_measurement': None,
-  })
-# ---
-# name: test_entities[binary_sensor][binary_sensor.cooling_active_cooling_enabled-state]
-  StateSnapshot({
-    'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Cooling Active cooling enabled',
-    }),
-    'context': <ANY>,
-    'entity_id': 'binary_sensor.cooling_active_cooling_enabled',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
@@ -269,56 +219,6 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'off',
-  })
-# ---
-# name: test_entities[binary_sensor][binary_sensor.cooling_passive_cooling_enabled-entry]
-  EntityRegistryEntrySnapshot({
-    'aliases': list([
-      None,
-    ]),
-    'area_id': None,
-    'capabilities': None,
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_cooling')]>,
-    'disabled_by': None,
-    'domain': 'binary_sensor',
-    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
-    'entity_id': 'binary_sensor.cooling_passive_cooling_enabled',
-    'has_entity_name': True,
-    'hidden_by': None,
-    'icon': None,
-    'id': <ANY>,
-    'labels': set({
-    }),
-    'name': None,
-    'object_id_base': 'Passive cooling enabled',
-    'options': dict({
-    }),
-    'original_device_class': None,
-    'original_icon': None,
-    'original_name': 'Passive cooling enabled',
-    'platform': 'thermia_genesis',
-    'previous_unique_id': None,
-    'suggested_object_id': None,
-    'supported_features': 0,
-    'translation_key': 'enable_passive_cooling',
-    'unique_id': '01JTHERMIAGENESIS000000000_cooling_enable_passive_cooling',
-    'unit_of_measurement': None,
-  })
-# ---
-# name: test_entities[binary_sensor][binary_sensor.cooling_passive_cooling_enabled-state]
-  StateSnapshot({
-    'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Cooling Passive cooling enabled',
-    }),
-    'context': <ANY>,
-    'entity_id': 'binary_sensor.cooling_passive_cooling_enabled',
-    'last_changed': <ANY>,
-    'last_reported': <ANY>,
-    'last_updated': <ANY>,
-    'state': 'on',
   })
 # ---
 # name: test_entities[binary_sensor][binary_sensor.cooling_regulation_control_signal-entry]
@@ -2043,56 +1943,6 @@
     'state': 'off',
   })
 # ---
-# name: test_entities[binary_sensor][binary_sensor.heat_pump_unit_external_additional_heater_enabled-entry]
-  EntityRegistryEntrySnapshot({
-    'aliases': list([
-      None,
-    ]),
-    'area_id': None,
-    'capabilities': None,
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat_pump')]>,
-    'disabled_by': None,
-    'domain': 'binary_sensor',
-    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
-    'entity_id': 'binary_sensor.heat_pump_unit_external_additional_heater_enabled',
-    'has_entity_name': True,
-    'hidden_by': None,
-    'icon': None,
-    'id': <ANY>,
-    'labels': set({
-    }),
-    'name': None,
-    'object_id_base': 'External additional heater enabled',
-    'options': dict({
-    }),
-    'original_device_class': None,
-    'original_icon': None,
-    'original_name': 'External additional heater enabled',
-    'platform': 'thermia_genesis',
-    'previous_unique_id': None,
-    'suggested_object_id': None,
-    'supported_features': 0,
-    'translation_key': 'enable_external_additional_heater',
-    'unique_id': '01JTHERMIAGENESIS000000000_heat_pump_enable_external_additional_heater',
-    'unit_of_measurement': None,
-  })
-# ---
-# name: test_entities[binary_sensor][binary_sensor.heat_pump_unit_external_additional_heater_enabled-state]
-  StateSnapshot({
-    'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump unit External additional heater enabled',
-    }),
-    'context': <ANY>,
-    'entity_id': 'binary_sensor.heat_pump_unit_external_additional_heater_enabled',
-    'last_changed': <ANY>,
-    'last_reported': <ANY>,
-    'last_updated': <ANY>,
-    'state': 'off',
-  })
-# ---
 # name: test_entities[binary_sensor][binary_sensor.heat_pump_unit_external_alarm_input-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -3008,56 +2858,6 @@
     'state': 'off',
   })
 # ---
-# name: test_entities[binary_sensor][binary_sensor.heat_pump_unit_outdoor_temperature_dependent_external_heater_enabled-entry]
-  EntityRegistryEntrySnapshot({
-    'aliases': list([
-      None,
-    ]),
-    'area_id': None,
-    'capabilities': None,
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat_pump')]>,
-    'disabled_by': None,
-    'domain': 'binary_sensor',
-    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
-    'entity_id': 'binary_sensor.heat_pump_unit_outdoor_temperature_dependent_external_heater_enabled',
-    'has_entity_name': True,
-    'hidden_by': None,
-    'icon': None,
-    'id': <ANY>,
-    'labels': set({
-    }),
-    'name': None,
-    'object_id_base': 'Outdoor temperature dependent external heater enabled',
-    'options': dict({
-    }),
-    'original_device_class': None,
-    'original_icon': None,
-    'original_name': 'Outdoor temperature dependent external heater enabled',
-    'platform': 'thermia_genesis',
-    'previous_unique_id': None,
-    'suggested_object_id': None,
-    'supported_features': 0,
-    'translation_key': 'enable_outdoor_temperature_dependent_external_heater',
-    'unique_id': '01JTHERMIAGENESIS000000000_heat_pump_enable_outdoor_temperature_dependent_external_heater',
-    'unit_of_measurement': None,
-  })
-# ---
-# name: test_entities[binary_sensor][binary_sensor.heat_pump_unit_outdoor_temperature_dependent_external_heater_enabled-state]
-  StateSnapshot({
-    'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump unit Outdoor temperature dependent external heater enabled',
-    }),
-    'context': <ANY>,
-    'entity_id': 'binary_sensor.heat_pump_unit_outdoor_temperature_dependent_external_heater_enabled',
-    'last_changed': <ANY>,
-    'last_reported': <ANY>,
-    'last_updated': <ANY>,
-    'state': 'off',
-  })
-# ---
 # name: test_entities[binary_sensor][binary_sensor.heat_pump_unit_power_input_phase_detection_alarm-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -3657,56 +3457,6 @@
     }),
     'context': <ANY>,
     'entity_id': 'binary_sensor.heat_pump_unit_variable_speed_condenser_pump_enabled',
-    'last_changed': <ANY>,
-    'last_reported': <ANY>,
-    'last_updated': <ANY>,
-    'state': 'off',
-  })
-# ---
-# name: test_entities[binary_sensor][binary_sensor.heating_fixed_supply_line_set_point_enabled-entry]
-  EntityRegistryEntrySnapshot({
-    'aliases': list([
-      None,
-    ]),
-    'area_id': None,
-    'capabilities': None,
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat')]>,
-    'disabled_by': None,
-    'domain': 'binary_sensor',
-    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
-    'entity_id': 'binary_sensor.heating_fixed_supply_line_set_point_enabled',
-    'has_entity_name': True,
-    'hidden_by': None,
-    'icon': None,
-    'id': <ANY>,
-    'labels': set({
-    }),
-    'name': None,
-    'object_id_base': 'Fixed supply line set point enabled',
-    'options': dict({
-    }),
-    'original_device_class': None,
-    'original_icon': None,
-    'original_name': 'Fixed supply line set point enabled',
-    'platform': 'thermia_genesis',
-    'previous_unique_id': None,
-    'suggested_object_id': None,
-    'supported_features': 0,
-    'translation_key': 'enable_fixed_system_supply_set_point',
-    'unique_id': '01JTHERMIAGENESIS000000000_heat_enable_fixed_system_supply_set_point',
-    'unit_of_measurement': None,
-  })
-# ---
-# name: test_entities[binary_sensor][binary_sensor.heating_fixed_supply_line_set_point_enabled-state]
-  StateSnapshot({
-    'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heating Fixed supply line set point enabled',
-    }),
-    'context': <ANY>,
-    'entity_id': 'binary_sensor.heating_fixed_supply_line_set_point_enabled',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
@@ -4969,6 +4719,124 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '45.0',
+  })
+# ---
+# name: test_entities[select][select.heat_pump_unit_enabled_immersion_heater-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'disabled',
+        'internal',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat_pump')]>,
+    'disabled_by': None,
+    'domain': 'select',
+    'entity_category': <EntityCategory.CONFIG: 'config'>,
+    'entity_id': 'select.heat_pump_unit_enabled_immersion_heater',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Enabled immersion heater',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Enabled immersion heater',
+    'platform': 'thermia_genesis',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'enabled_immersion_heater',
+    'unique_id': '01JTHERMIAGENESIS000000000_heat_pump_enabled_immersion_heater',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[select][select.heat_pump_unit_enabled_immersion_heater-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump unit Enabled immersion heater',
+      <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'disabled',
+        'internal',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'select.heat_pump_unit_enabled_immersion_heater',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'internal',
+  })
+# ---
+# name: test_entities[select][select.heat_pump_unit_outdoor_temperature_source-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'pt1000_sensor',
+        'bms',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat_pump')]>,
+    'disabled_by': None,
+    'domain': 'select',
+    'entity_category': <EntityCategory.CONFIG: 'config'>,
+    'entity_id': 'select.heat_pump_unit_outdoor_temperature_source',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Outdoor temperature source',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Outdoor temperature source',
+    'platform': 'thermia_genesis',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'outdoor_temperature_source',
+    'unique_id': '01JTHERMIAGENESIS000000000_heat_pump_outdoor_temperature_source',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[select][select.heat_pump_unit_outdoor_temperature_source-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump unit Outdoor temperature source',
+      <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'pt1000_sensor',
+        'bms',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'select.heat_pump_unit_outdoor_temperature_source',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'pt1000_sensor',
   })
 # ---
 # name: test_entities[select][select.thermia_genesis_operational_mode-entry]
@@ -8402,66 +8270,6 @@
     'state': '0',
   })
 # ---
-# name: test_entities[sensor][sensor.heat_pump_unit_enabled_immersion_heater-entry]
-  EntityRegistryEntrySnapshot({
-    'aliases': list([
-      None,
-    ]),
-    'area_id': None,
-    'capabilities': dict({
-      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'disabled',
-        'internal',
-      ]),
-    }),
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat_pump')]>,
-    'disabled_by': None,
-    'domain': 'sensor',
-    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
-    'entity_id': 'sensor.heat_pump_unit_enabled_immersion_heater',
-    'has_entity_name': True,
-    'hidden_by': None,
-    'icon': None,
-    'id': <ANY>,
-    'labels': set({
-    }),
-    'name': None,
-    'object_id_base': 'Enabled immersion heater',
-    'options': dict({
-    }),
-    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
-    'original_icon': None,
-    'original_name': 'Enabled immersion heater',
-    'platform': 'thermia_genesis',
-    'previous_unique_id': None,
-    'suggested_object_id': None,
-    'supported_features': 0,
-    'translation_key': 'enabled_immersion_heater',
-    'unique_id': '01JTHERMIAGENESIS000000000_heat_pump_enabled_immersion_heater',
-    'unit_of_measurement': None,
-  })
-# ---
-# name: test_entities[sensor][sensor.heat_pump_unit_enabled_immersion_heater-state]
-  StateSnapshot({
-    'attributes': ReadOnlyDict({
-      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump unit Enabled immersion heater',
-      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'disabled',
-        'internal',
-      ]),
-    }),
-    'context': <ANY>,
-    'entity_id': 'sensor.heat_pump_unit_enabled_immersion_heater',
-    'last_changed': <ANY>,
-    'last_reported': <ANY>,
-    'last_updated': <ANY>,
-    'state': 'internal',
-  })
-# ---
 # name: test_entities[sensor][sensor.heat_pump_unit_expansion_valve_opening-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -9675,66 +9483,6 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.47',
-  })
-# ---
-# name: test_entities[sensor][sensor.heat_pump_unit_outdoor_temperature_source-entry]
-  EntityRegistryEntrySnapshot({
-    'aliases': list([
-      None,
-    ]),
-    'area_id': None,
-    'capabilities': dict({
-      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'pt1000_sensor',
-        'bms',
-      ]),
-    }),
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat_pump')]>,
-    'disabled_by': None,
-    'domain': 'sensor',
-    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
-    'entity_id': 'sensor.heat_pump_unit_outdoor_temperature_source',
-    'has_entity_name': True,
-    'hidden_by': None,
-    'icon': None,
-    'id': <ANY>,
-    'labels': set({
-    }),
-    'name': None,
-    'object_id_base': 'Outdoor temperature source',
-    'options': dict({
-    }),
-    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
-    'original_icon': None,
-    'original_name': 'Outdoor temperature source',
-    'platform': 'thermia_genesis',
-    'previous_unique_id': None,
-    'suggested_object_id': None,
-    'supported_features': 0,
-    'translation_key': 'outdoor_temperature_source',
-    'unique_id': '01JTHERMIAGENESIS000000000_heat_pump_outdoor_temperature_source',
-    'unit_of_measurement': None,
-  })
-# ---
-# name: test_entities[sensor][sensor.heat_pump_unit_outdoor_temperature_source-state]
-  StateSnapshot({
-    'attributes': ReadOnlyDict({
-      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump unit Outdoor temperature source',
-      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'pt1000_sensor',
-        'bms',
-      ]),
-    }),
-    'context': <ANY>,
-    'entity_id': 'sensor.heat_pump_unit_outdoor_temperature_source',
-    'last_changed': <ANY>,
-    'last_reported': <ANY>,
-    'last_updated': <ANY>,
-    'state': 'pt1000_sensor',
   })
 # ---
 # name: test_entities[sensor][sensor.heat_pump_unit_power_consumption-entry]
@@ -12882,6 +12630,256 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'no_demand',
+  })
+# ---
+# name: test_entities[switch][switch.cooling_active_cooling_enabled-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_cooling')]>,
+    'disabled_by': None,
+    'domain': 'switch',
+    'entity_category': <EntityCategory.CONFIG: 'config'>,
+    'entity_id': 'switch.cooling_active_cooling_enabled',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Active cooling enabled',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Active cooling enabled',
+    'platform': 'thermia_genesis',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'enable_active_cooling',
+    'unique_id': '01JTHERMIAGENESIS000000000_cooling_enable_active_cooling',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[switch][switch.cooling_active_cooling_enabled-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Cooling Active cooling enabled',
+    }),
+    'context': <ANY>,
+    'entity_id': 'switch.cooling_active_cooling_enabled',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
+# name: test_entities[switch][switch.cooling_passive_cooling_enabled-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_cooling')]>,
+    'disabled_by': None,
+    'domain': 'switch',
+    'entity_category': <EntityCategory.CONFIG: 'config'>,
+    'entity_id': 'switch.cooling_passive_cooling_enabled',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Passive cooling enabled',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Passive cooling enabled',
+    'platform': 'thermia_genesis',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'enable_passive_cooling',
+    'unique_id': '01JTHERMIAGENESIS000000000_cooling_enable_passive_cooling',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[switch][switch.cooling_passive_cooling_enabled-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Cooling Passive cooling enabled',
+    }),
+    'context': <ANY>,
+    'entity_id': 'switch.cooling_passive_cooling_enabled',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'on',
+  })
+# ---
+# name: test_entities[switch][switch.heat_pump_unit_external_additional_heater_enabled-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat_pump')]>,
+    'disabled_by': None,
+    'domain': 'switch',
+    'entity_category': <EntityCategory.CONFIG: 'config'>,
+    'entity_id': 'switch.heat_pump_unit_external_additional_heater_enabled',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'External additional heater enabled',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'External additional heater enabled',
+    'platform': 'thermia_genesis',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'enable_external_additional_heater',
+    'unique_id': '01JTHERMIAGENESIS000000000_heat_pump_enable_external_additional_heater',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[switch][switch.heat_pump_unit_external_additional_heater_enabled-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump unit External additional heater enabled',
+    }),
+    'context': <ANY>,
+    'entity_id': 'switch.heat_pump_unit_external_additional_heater_enabled',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
+# name: test_entities[switch][switch.heat_pump_unit_outdoor_temperature_dependent_external_heater_enabled-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat_pump')]>,
+    'disabled_by': None,
+    'domain': 'switch',
+    'entity_category': <EntityCategory.CONFIG: 'config'>,
+    'entity_id': 'switch.heat_pump_unit_outdoor_temperature_dependent_external_heater_enabled',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Outdoor temperature dependent external heater enabled',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Outdoor temperature dependent external heater enabled',
+    'platform': 'thermia_genesis',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'enable_outdoor_temperature_dependent_external_heater',
+    'unique_id': '01JTHERMIAGENESIS000000000_heat_pump_enable_outdoor_temperature_dependent_external_heater',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[switch][switch.heat_pump_unit_outdoor_temperature_dependent_external_heater_enabled-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump unit Outdoor temperature dependent external heater enabled',
+    }),
+    'context': <ANY>,
+    'entity_id': 'switch.heat_pump_unit_outdoor_temperature_dependent_external_heater_enabled',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
+# name: test_entities[switch][switch.heating_fixed_supply_line_set_point_enabled-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('thermia_genesis', '01JTHERMIAGENESIS000000000_heat')]>,
+    'disabled_by': None,
+    'domain': 'switch',
+    'entity_category': <EntityCategory.CONFIG: 'config'>,
+    'entity_id': 'switch.heating_fixed_supply_line_set_point_enabled',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Fixed supply line set point enabled',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Fixed supply line set point enabled',
+    'platform': 'thermia_genesis',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'enable_fixed_system_supply_set_point',
+    'unique_id': '01JTHERMIAGENESIS000000000_heat_enable_fixed_system_supply_set_point',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[switch][switch.heating_fixed_supply_line_set_point_enabled-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heating Fixed supply line set point enabled',
+    }),
+    'context': <ANY>,
+    'entity_id': 'switch.heating_fixed_supply_line_set_point_enabled',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
   })
 # ---
 # name: test_entities[water_heater][water_heater.hot_water-entry]

@@ -314,7 +314,7 @@ async def test_an_entry_from_before_the_climate_drops_the_sensors_it_replaces(
 
     await setup(hass, entry)
 
-    assert entry.minor_version == 3
+    assert entry.minor_version == 4
     for platform, unique_id in replaced:
         assert entity_registry.async_get_entity_id(platform, DOMAIN, unique_id) is None
     assert entity_registry.async_get(kept.entity_id) is not None
@@ -350,5 +350,5 @@ async def test_an_entry_from_the_first_release_candidate_drops_the_heating_clima
     await setup(hass, entry)
 
     assert entity_registry.async_get_entity_id("climate", DOMAIN, unique_id) is None
-    assert entry.minor_version == 3
+    assert entry.minor_version == 4
     assert hass.states.get(HEATING) is not None

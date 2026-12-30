@@ -13,6 +13,7 @@ from modbus_connection import ModbusTcpParams
 
 from .const import CONF_UNIT_ID, DOMAIN, MANUFACTURER, MODEL, PARTS
 from .coordinator import ThermiaGenesisConfigEntry, ThermiaGenesisCoordinator
+from .parts import SWITCHES
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -21,6 +22,7 @@ PLATFORMS: list[Platform] = [
     Platform.NUMBER,
     Platform.SELECT,
     Platform.SENSOR,
+    Platform.SWITCH,
     Platform.WATER_HEATER,
 ]
 
@@ -86,7 +88,21 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ThermiaGenesisConfigEn
             (Platform.BINARY_SENSOR, "status_running_demands_anti_legionella"),
         ],
     )
-    hass.config_entries.async_update_entry(entry, minor_version=3)
+    # 1.4: the enum settings that became selects, and the coils that became switches.
+    _async_remove_entities(
+        hass,
+        entry,
+        [
+            (Platform.SENSOR, "heat_pump_enabled_immersion_heater"),
+            (Platform.SENSOR, "heat_pump_outdoor_temperature_source"),
+            *(
+                (Platform.BINARY_SENSOR, f"{part}_{key}")
+                for part, descriptions in SWITCHES.items()
+                for key in (description.key for description in descriptions)
+            ),
+        ],
+    )
+    hass.config_entries.async_update_entry(entry, minor_version=4)
     return True
 
 

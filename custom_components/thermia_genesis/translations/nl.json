@@ -184,9 +184,6 @@
       "enable": {
         "name": "Ingeschakeld"
       },
-      "enable_active_cooling": {
-        "name": "Actieve koeling ingeschakeld"
-      },
       "enable_additional_heater_only": {
         "name": "Alleen bijverwarming ingeschakeld"
       },
@@ -202,38 +199,14 @@
       "enable_continuous_condenser_pump": {
         "name": "Condensorpomp continu ingeschakeld"
       },
-      "enable_current_limitation": {
-        "name": "Stroombegrenzing ingeschakeld"
-      },
       "enable_evaporator_freeze_protection": {
         "name": "Vorstbeveiliging verdamper ingeschakeld"
-      },
-      "enable_external_additional_heater": {
-        "name": "Externe bijverwarming ingeschakeld"
-      },
-      "enable_fixed_system_supply_set_point": {
-        "name": "Vast aanvoersetpoint ingeschakeld"
       },
       "enable_flow_pressure_switch": {
         "name": "Debietdrukschakelaar ingeschakeld"
       },
       "enable_hot_gas_pump": {
         "name": "Heetgaspomp ingeschakeld"
-      },
-      "enable_internal_brine_pump_when_cooling": {
-        "name": "Interne brinepomp bij koelen ingeschakeld"
-      },
-      "enable_outdoor_temperature_dependent_cooling": {
-        "name": "Buitentemperatuurafhankelijk koelen ingeschakeld"
-      },
-      "enable_outdoor_temperature_dependent_external_heater": {
-        "name": "Buitentemperatuurafhankelijke externe bijverwarming ingeschakeld"
-      },
-      "enable_passive_cooling": {
-        "name": "Passieve koeling ingeschakeld"
-      },
-      "enable_pool": {
-        "name": "Ingeschakeld"
       },
       "enable_system_circulation_pump": {
         "name": "Systeemcirculatiepomp ingeschakeld"
@@ -431,6 +404,20 @@
           "standby": "Stand-by",
           "on_auto": "Aan (auto)"
         }
+      },
+      "enabled_immersion_heater": {
+        "name": "Elektrisch element",
+        "state": {
+          "disabled": "Uitgeschakeld",
+          "internal": "Intern"
+        }
+      },
+      "outdoor_temperature_source": {
+        "name": "Bron buitentemperatuur",
+        "state": {
+          "pt1000_sensor": "PT1000-voeler",
+          "bms": "GBS"
+        }
       }
     },
     "sensor": {
@@ -574,13 +561,6 @@
       },
       "discharge_pipe_temperature": {
         "name": "Persgastemperatuur"
-      },
-      "enabled_immersion_heater": {
-        "name": "Elektrisch element",
-        "state": {
-          "disabled": "Uitgeschakeld",
-          "internal": "Intern"
-        }
       },
       "expansion_valve_opening_degree": {
         "name": "Opening expansieventiel"
@@ -793,13 +773,6 @@
       },
       "outdoor_temperature": {
         "name": "Buitentemperatuur"
-      },
-      "outdoor_temperature_source": {
-        "name": "Bron buitentemperatuur",
-        "state": {
-          "pt1000_sensor": "PT1000-voeler",
-          "bms": "GBS"
-        }
       },
       "passive_cooling_supply_set_point": {
         "name": "Aanvoersetpoint passieve koeling"
@@ -1052,6 +1025,38 @@
       },
       "weighted_temperature": {
         "name": "Gewogen temperatuur"
+      }
+    },
+    "switch": {
+      "enable_external_additional_heater": {
+        "name": "Externe bijverwarming ingeschakeld"
+      },
+      "enable_outdoor_temperature_dependent_external_heater": {
+        "name": "Buitentemperatuurafhankelijke externe bijverwarming ingeschakeld"
+      },
+      "enable_fixed_system_supply_set_point": {
+        "name": "Vast aanvoersetpoint ingeschakeld"
+      },
+      "enable_outdoor_temperature_dependent_cooling": {
+        "name": "Buitentemperatuurafhankelijk koelen ingeschakeld"
+      },
+      "enable_internal_brine_pump_when_cooling": {
+        "name": "Interne brinepomp bij koelen ingeschakeld"
+      },
+      "enable_active_cooling": {
+        "name": "Actieve koeling ingeschakeld"
+      },
+      "enable_passive_cooling": {
+        "name": "Passieve koeling ingeschakeld"
+      },
+      "enable_pool": {
+        "name": "Ingeschakeld"
+      },
+      "enable_current_limitation": {
+        "name": "Stroombegrenzing ingeschakeld"
+      },
+      "enable": {
+        "name": "Ingeschakeld"
       }
     }
   }
